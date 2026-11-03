@@ -1,0 +1,51 @@
+{{ "<!-- Header -->" | safeHTML }}
+<a class="screen-reader-skip-to-content" href="#main-content" tabindex="0">Skip to main content</a>
+<a class="screen-reader-skip-to-content" href="#footer" tabindex="0">Skip to footer content</a>
+<header class="site-header">
+  <div class="header-secondary">
+    <div class="container-wide">
+      <nav class="header-secondary__subnav" aria-label="Sub Navigation">
+        <ul class="header-secondary__nav-list">
+          <li class="header-secondary__nav-list-item">
+            <a href="tel:{{ site.Params.phone }}">P: {{ site.Params.phone }}</a>
+          </li>
+          <li class="header-secondary__nav-list-item">
+            <a href="https://www.amazon.com/Sound-Choice-Almost-Unbiased-Hearing-ebook/dp/B0CSJW6CSK/" target="_blank" rel="noopener noreferrer">Buy A Sound Choice</a>
+          </li>
+          <li class="header-secondary__nav-list-item">
+            <a href="/contact/">Request an Appointment</a>
+          </li>
+          <li class="header-secondary__nav-list-item">
+            <a href="https://www.shoeboxonline.com/boutiquehearing/?" target="_blank" rel="noopener noreferrer">Test Your Hearing</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <nav class="container-wide nav primary-nav" aria-label="Primary Navigation">
+    <div class="logo-wrapper">
+      <a class="brand-logo" href="{{ site.BaseURL }}">
+        {{ if site.Params.logo }}
+          <img src="{{ site.Params.logo | absURL }}" alt="{{ site.Title }}" class="img-responsive dim" width="200" height="100">
+        {{ else }}
+          <h1>{{ site.Title }}</h1>
+        {{ end }}
+      </a>
+    </div>
+    <button class="hamburger hamburger--slider" type="button" aria-label="open mobile menu" aria-expanded="false">
+      <span class="hamburger-box">
+        <span class="hamburger-inner"></span>
+      </span>
+    </button>
+    {{ with .Site.Menus.main }}
+      <ul class="nav-list">
+          {{ range . }}
+          <li class="nav-list-item">
+            <a class="nav-item" href="{{ .URL }}" aria-label="{{ .Name }}"
+              title="{{ .Name }}">{{ .Name }}</a>
+          </li>
+          {{ end }}
+        </ul>
+    {{ end }}
+  </nav>
+</header>
