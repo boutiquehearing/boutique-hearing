@@ -1,4 +1,14 @@
+# Hugo build output
 /public
-/node_modules
-/functions
 /resources
+/.hugo_build.lock
+
+# Netlify functions build dir
+/functions
+
+# dependencies
+/node_modules
+
+# OS / editor noise
+.DS_Store
+*.swp
