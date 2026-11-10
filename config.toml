@@ -86,7 +86,7 @@ summaryLength = 30
     url  = "/contact/"
     weight = 6
 
-[social]
+[params.social]
   instagram = "https://www.instagram.com/theboutiquehearinglady/"
   facebook = "https://www.facebook.com/BoutiqueHearing/"
   youtube = "https://www.youtube.com/channel/UCtDbr7K4ringhyG2pyIyb4w"

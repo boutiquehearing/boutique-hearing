@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="{{ if .Params.seo.featured_image }}{{ .Permalink }}{{ .Params.seo.featured_image }}{{ else }}{{ .Permalink }}{{ site.Params.logo }}{{ end }}">
 
     {{ $scss := resources.Get "scss/main.scss" | toCSS }}
-    {{ $postcss := $scss | resources.PostCSS | minify }}
+    {{ $postcss := $scss | css.PostCSS | minify }}
     <link rel="stylesheet" href="{{ $postcss.Permalink }}" media="screen">
 
     <link rel="preconnect" href="https://www.google-analytics.com">
