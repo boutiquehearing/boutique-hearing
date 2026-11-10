@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="{{ if .Params.seo.featured_image }}{{ .Permalink }}{{ .Params.seo.featured_image }}{{ else }}{{ .Permalink }}{{ site.Params.logo }}{{ end }}">
 
     {{ $scss := resources.Get "scss/main.scss" | toCSS }}
-    {{ $postcss := $scss | resources.PostCSS | minify }}
+    {{ $postcss := $scss | css.PostCSS | minify }}
     <link rel="stylesheet" href="{{ $postcss.Permalink }}" media="screen">
 
     <link rel="preconnect" href="https://www.google-analytics.com">
@@ -36,8 +36,6 @@
     {{ "<!--Favicon-->" | safeHTML }}
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-
-    {{ template "_internal/google_analytics.html" . }}
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ6J3X0LEB"></script>

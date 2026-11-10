@@ -1,0 +1,16 @@
+// Scroll-reveal animation hook.
+//
+// `.fade-up` is applied to 28 elements across the site and is driven entirely
+// by GSAP ScrollTrigger in assets/js/main.js. It previously had no CSS at all,
+// which meant the animation failed *closed*: gsap.from() writes an inline
+// opacity: 0 the moment the tween is created and only clears it when the
+// trigger fires, so any element whose trigger never fired stayed invisible
+// rather than merely un-animated.
+//
+// Declaring the resting state here makes the markup render correctly with no
+// JavaScript, with GSAP blocked, or before the bundle executes. The JS now
+// animates with fromTo() so the end state is explicit instead of inherited
+// from whatever the element happened to look like at creation time.
+.fade-up {
+  opacity: 1;
+}

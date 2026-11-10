@@ -4,8 +4,6 @@ seo:
   title: Hearing Aid Audiologists Reviews in Chicago - Boutique Hearing
   description: Our clients say it best when it comes to their satisfaction with Boutique Hearing's concierge audiology services. Read below for comments from our clients.
   featured_image: dr-corbett-performing-hearing-tests-with-patient.jpg
-  featured_image_avif: dr-corbett-performing-hearing-tests-with-patient.avif
-  featured_image_avif_small: dr-corbett-performing-hearing-tests-with-patient-600.avif
   featured_image_alt: Dr. Corbett getting ready to perform hearing tests in a patients living room
 
 intro:
@@ -17,8 +15,4 @@ intro:
 cta:
   schedule_block: true
   cta_image: dr-corbett-holding-an-otoscope.jpg
-  cta_image_avif: dr-corbett-holding-an-otoscope.avif
-  cta_image_avif_1400: dr-corbett-holding-an-otoscope-1400.avif
-  cta_image_avif_1000: dr-corbett-holding-an-otoscope-1000.avif
-  cta_image_avif_600: dr-corbett-holding-an-otoscope-600.avif
 ---

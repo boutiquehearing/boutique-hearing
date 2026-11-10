@@ -65,24 +65,86 @@ function updateAria() {
 const selectAll = (e) => document.querySelectorAll(e);
 
 function fadeInContent() {
-    const fadeUp = document.querySelectorAll(".fade-up");
+    gsap.utils.toArray(".fade-up").forEach((fade) => {
+        // Leave anything already at or above the fold alone. Animating it
+        // flashes on load, and it is the case most likely to be stranded at
+        // opacity 0 by a stale ScrollTrigger position.
+        if (fade.getBoundingClientRect().top < window.innerHeight * 0.9) {
+            return;
+        }
 
-    gsap.utils.toArray(fadeUp).forEach((fade) => {
-        gsap.from(fade, {
-            opacity: 0,
-            y: 20,
-            duration: .5,
-            ease: 'Power2.in',
-            scrollTrigger: {
-                trigger: fade,
-                toggleActions: "play none none reset",
+        // fromTo, not from: the end state is stated explicitly so a killed or
+        // interrupted tween cannot leave the element at opacity 0.
+        gsap.fromTo(fade,
+            { opacity: 0, y: 20 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: .5,
+                ease: 'Power2.in',
+                scrollTrigger: {
+                    trigger: fade,
+                    start: "top 90%",
+                    // Was "play none none reset", whose 4th slot (onLeaveBack)
+                    // re-hid the element on scroll-up. Because outer section
+                    // wrappers also carry .fade-up, that re-hid whole pages of
+                    // content at once.
+                    toggleActions: "play none none none",
+                    once: true,
+                }
             }
-        })
+        );
+    });
+}
+
+// ScrollTrigger caches element positions when a trigger is created and never
+// re-measures on its own. Images on this site declare dimensions that differ
+// from the files they load, so the page grows after layout and every cached
+// position below an image goes stale. That is the root cause of the
+// intermittent "logos don't appear" report on /products/.
+function refreshScrollTriggersAfterMedia(scope) {
+    const root = scope || document;
+    const pending = gsap.utils
+        .toArray(root.querySelectorAll("img"))
+        .filter((img) => !img.complete);
+
+    if (!pending.length) {
+        ScrollTrigger.refresh();
+        return;
+    }
+
+    let remaining = pending.length;
+    const settle = () => {
+        if (--remaining === 0) {
+            ScrollTrigger.refresh();
+        }
+    };
+
+    pending.forEach((img) => {
+        img.addEventListener("load", settle, { once: true });
+        img.addEventListener("error", settle, { once: true });
     });
 }
 
 function homepageAnimations() {
     fadeInContent();
+    refreshScrollTriggersAfterMedia();
+}
+
+// Fonts and late layout shifts land after images, so recompute once more.
+window.addEventListener("load", () => ScrollTrigger.refresh());
+
+function trackPageview() {
+    // The gtag('config') call in head.html only fires on a hard load, so
+    // client-side Barba navigations need an explicit GA4 page_view event.
+    // Guarded: gtag.js loads async and is commonly blocked, and an
+    // unguarded global here used to throw on every in-site navigation.
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'page_view', {
+        page_path: window.location.pathname + window.location.search,
+        page_location: window.location.href,
+        page_title: document.title,
+    });
 }
 
 function initPageTransitions() {
@@ -95,8 +157,7 @@ function initPageTransitions() {
     barba.hooks.after(() => {
         homepageAnimations();
         updateAria();
-        ga('set', 'page', window.location.pathname);
-        ga('send', 'pageview');
+        trackPageview();
     });
 
     // scroll to the top of the page
