@@ -11,6 +11,10 @@
 {{ $ctamediumwebp := $ctaimage.Resize "1000x q80 webp" }}
 {{ $ctalargewebp := $ctaimage.Resize "1400x q80 webp" }}
 {{ $ctaextralargewebp := $ctaimage.Resize "1800x q80 webp" }}
+{{ $ctasmallavif := $ctaimage.Resize "600x q55 avif" }}
+{{ $ctamediumavif := $ctaimage.Resize "1000x q55 avif" }}
+{{ $ctalargeavif := $ctaimage.Resize "1400x q55 avif" }}
+{{ $ctaextralargeavif := $ctaimage.Resize "1800x q55 avif" }}
 {{ $ctasmalljpg := $ctaimage.Resize "600x q80" }}
 {{ $ctamediumjpg := $ctaimage.Resize "1000x q80" }}
 {{ $ctalargejpg := $ctaimage.Resize "1400x q80" }}
@@ -19,7 +23,7 @@
 {{ $heroClass := lower .Page.Title }}
 <div class="fade-up cta-image-wrapper {{ anchorize $heroClass }}-image">
   <picture>
-    <source sizes="100vw" srcset="{{ .Params.cta.cta_image_avif_600 }} 600w, {{ .Params.cta.cta_image_avif_1000 }} 1000w, {{ .Params.cta.cta_image_avif_1400 }} 1400w, {{ .Params.cta.cta_image_avif }} 1600w" type="image/avif" > 
+    <source sizes="100vw" srcset="{{ $ctasmallavif.RelPermalink }} 600w, {{ $ctamediumavif.RelPermalink }} 1000w, {{ $ctalargeavif.RelPermalink }} 1400w, {{ $ctaextralargeavif.RelPermalink }} 1600w" type="image/avif" > 
     <source sizes="100vw" srcset="{{ $ctasmallwebp.RelPermalink }} 600w, {{ $ctamediumwebp.RelPermalink }} 1000w, {{ $ctalargewebp.RelPermalink }} 1400w, {{ $ctaextralargewebp.RelPermalink }} 1600w" type="image/webp" > 
     <source sizes="100vw" srcset="{{ $ctasmalljpg.RelPermalink }} 600w, {{ $ctamediumjpg.RelPermalink }} 1000w, {{ $ctalargejpg.RelPermalink }} 1400w, {{ $ctaextralargejpg.RelPermalink }} 1600w" type="image/jpg" > 
     <img src="{{ $ctaimage.RelPermalink }}" alt="" width="{{ $ctaimage.Width }}" height="{{ $ctaimage.Height }}" class="cta-image" loading="lazy">

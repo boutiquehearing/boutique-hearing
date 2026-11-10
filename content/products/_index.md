@@ -13,8 +13,4 @@ intro:
 cta:
   schedule_block: true
   cta_image: dr-corbett-performing-hearing-testing-with-patient.jpg
-  cta_image_avif: dr-corbett-performing-hearing-testing-with-patient.avif
-  cta_image_avif_1400: dr-corbett-performing-hearing-testing-with-patient-1400.avif
-  cta_image_avif_1000: dr-corbett-performing-hearing-testing-with-patient-1000.avif
-  cta_image_avif_600: dr-corbett-performing-hearing-testing-with-patient-600.avif
 ---

@@ -13,8 +13,4 @@ intro:
 cta:
   schedule_block: true
   cta_image: dr-corbett--sitting-on-couch-while-performing-hearing-tests.jpg
-  cta_image_avif: dr-corbett--sitting-on-couch-while-performing-hearing-tests.avif
-  cta_image_avif_1400: dr-corbett--sitting-on-couch-while-performing-hearing-tests-1400.avif
-  cta_image_avif_1000: dr-corbett--sitting-on-couch-while-performing-hearing-tests-1000.avif
-  cta_image_avif_600: dr-corbett--sitting-on-couch-while-performing-hearing-tests-600.avif
 ---

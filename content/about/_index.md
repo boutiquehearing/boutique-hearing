@@ -4,8 +4,6 @@ seo:
   title: About Our Concierge Audiology Company - Boutique Hearing
   description: Boutique Hearing is a concierge audiology practice revolutionizing the way hearing aids are fit, with an energetic spirit to enhance lives by improving hearing
   featured_image: headshot-of-Dr-Corbett.jpg
-  featured_image_avif: headshot-of-Dr-Corbett.avif
-  featured_image_avif_small: headshot-of-Dr-Corbett-600.avif
   featured_image_alt: headshot of Dr. Corbett
 
 our_story:
@@ -47,8 +45,4 @@ why_boutique:
 cta: 
   schedule_block: true
   cta_image: dr-corbett-and-her-family.jpg
-  cta_image_avif: dr-corbett-and-her-family.avif
-  cta_image_avif_1400: dr-corbett-and-her-family-1400.avif
-  cta_image_avif_1000: dr-corbett-and-her-family-1000.avif
-  cta_image_avif_600: dr-corbett-and-her-family-600.avif
 ---
