@@ -4,9 +4,11 @@ title = "Boutique Hearing"
 googleAnalytics = "UA-13074741-42"
 enableRobotsTXT = true
 disableAliases = true
-# post pagination
-paginate = "8"
 summaryLength = 30
+
+# post pagination
+[pagination]
+  pagerSize = 8
 
 #################### default parameters ################################
 
