@@ -85,6 +85,19 @@ function homepageAnimations() {
     fadeInContent();
 }
 
+function trackPageview() {
+    // The gtag('config') call in head.html only fires on a hard load, so
+    // client-side Barba navigations need an explicit GA4 page_view event.
+    // Guarded: gtag.js loads async and is commonly blocked, and an
+    // unguarded global here used to throw on every in-site navigation.
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'page_view', {
+        page_path: window.location.pathname + window.location.search,
+        page_location: window.location.href,
+        page_title: document.title,
+    });
+}
+
 function initPageTransitions() {
     // do something before the transition starts
     barba.hooks.before(() => {
@@ -95,8 +108,7 @@ function initPageTransitions() {
     barba.hooks.after(() => {
         homepageAnimations();
         updateAria();
-        ga('set', 'page', window.location.pathname);
-        ga('send', 'pageview');
+        trackPageview();
     });
 
     // scroll to the top of the page

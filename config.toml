@@ -1,7 +1,6 @@
 baseURL = "/"
 locale = "en-us"
 title = "Boutique Hearing"
-googleAnalytics = "UA-13074741-42"
 enableRobotsTXT = true
 disableAliases = true
 summaryLength = 30
@@ -23,8 +22,6 @@ summaryLength = 30
   address = " "
   googleMapLocation = ""
   disallowSearchEngines = false
-  # Google Analitycs
-  googleAnalytics = " " # Your ID# search 
   minifyBundles = true
 
 # add redirects/headers
