@@ -1,13 +1,33 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Content Manager</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Content Manager | Boutique Hearing</title>
+
+  <!--
+    Netlify Identity widget. Required for the Git Gateway backend and for the
+    invite / accept / password-reset flow, which is what lets Barbara sign in
+    with an email address instead of needing a GitHub account.
+  -->
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- Include the script that builds the page and powers Netlify CMS -->
-  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+  <!--
+    Sveltia CMS. Replaces netlify-cms@^2, which was renamed to Decap in 2022
+    and is no longer maintained. Sveltia reads the same config.yml format.
+
+    The version is pinned deliberately. Sveltia is pre-1.0 and ships very
+    frequently, so an unpinned CDN URL would silently change the editor that a
+    non-technical user depends on. Review the pin periodically.
+  -->
+  <script src="https://unpkg.com/@sveltia/cms@0.265.0/dist/sveltia-cms.js" type="module"></script>
+
+  <noscript>
+    <p style="font-family: system-ui, sans-serif; font-size: 18px; padding: 2rem;">
+      The content manager needs JavaScript enabled.
+    </p>
+  </noscript>
 </body>
 </html>

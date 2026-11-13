@@ -26,7 +26,7 @@
     <div class="logo-wrapper">
       <a class="brand-logo" href="{{ site.BaseURL }}">
         {{ if site.Params.logo }}
-          <img src="{{ site.Params.logo | absURL }}" alt="{{ site.Title }}" class="img-responsive dim" width="250" height="148">
+          <img src="{{ site.Params.logo | relURL }}" alt="{{ site.Title }}" class="img-responsive dim" width="250" height="148">
         {{ else }}
           <h1>{{ site.Title }}</h1>
         {{ end }}
