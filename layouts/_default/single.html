@@ -1,9 +1,45 @@
 {{ define "main" }}
     <div class="post-content lane-wide container padding-top-4 padding-bottom-4">
         <h1>{{ .Title }}</h1>
-        {{ if .Params.image }}
-        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="featured-image padding-bottom-2">
+
+        {{/* Featured image.
+
+             Was: <img src="{{ .Params.image }}"> — a bare filename used as a
+             relative URL. For page bundles that happens to resolve; for the
+             product pages it does not, because their logos live in
+             static/images/, not beside the content file. The result is a
+             404 on all six product pages, live on production today
+             (/products/oticon/oticon-logo.jpg).
+
+             Two cases are handled explicitly. A bundle resource goes through
+             the image pipeline; a static file is referenced at its real URL.
+             Anything else renders nothing rather than a broken image.
+
+             No width/height attributes are needed here: .featured-image is a
+             fixed 400px-tall object-fit cover, so the box is determined
+             entirely by CSS and cannot shift. */}}
+        {{ with .Params.image }}
+          {{ with $.Resources.GetMatch . }}
+            {{ $w := cond (gt .Width 680) 680 .Width }}
+            {{ $avif := .Resize (printf "%dx q55 avif" $w) }}
+            {{ $webp := .Resize (printf "%dx q80 webp" $w) }}
+            {{ $jpg  := .Resize (printf "%dx q80" $w) }}
+            <picture>
+              <source srcset="{{ $avif.RelPermalink }}" type="image/avif">
+              <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+              <img src="{{ $jpg.RelPermalink }}"
+                   alt="{{ with $.Params.image_alt }}{{ . }}{{ else }}{{ $.Title }}{{ end }}"
+                   class="featured-image padding-bottom-2">
+            </picture>
+          {{ else }}
+            {{ if fileExists (printf "static/images/%s" .) }}
+            <img src="{{ printf "/images/%s" . | relURL }}"
+                 alt="{{ with $.Params.image_alt }}{{ . }}{{ else }}{{ $.Title }}{{ end }}"
+                 class="featured-image padding-bottom-2">
+            {{ end }}
+          {{ end }}
         {{ end }}
+
         {{ .Content  }}
         {{ partial "blog/post-navigation" . }}
     </div>
