@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://boutiquehearing.com/"
 locale = "en-us"
 title = "Boutique Hearing"
 enableRobotsTXT = true

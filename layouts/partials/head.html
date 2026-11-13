@@ -27,7 +27,7 @@
 
     {{ $scss := resources.Get "scss/main.scss" | toCSS }}
     {{ $postcss := $scss | css.PostCSS | minify }}
-    <link rel="stylesheet" href="{{ $postcss.Permalink }}" media="screen">
+    <link rel="stylesheet" href="{{ $postcss.RelPermalink }}" media="screen">
 
     <link rel="preconnect" href="https://www.google-analytics.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">

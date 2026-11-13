@@ -8,6 +8,15 @@
   command = "hugo"
   publish = "public"
 
+# Deploy previews and branch deploys must build with their own URL. Without
+# this they inherit the production baseURL, so canonical tags and absolute
+# links in a preview would point at the live site.
+[context.deploy-preview]
+  command = "hugo --baseURL $DEPLOY_PRIME_URL"
+
+[context.branch-deploy]
+  command = "hugo --baseURL $DEPLOY_PRIME_URL"
+
 [[redirects]]
   from = "https://boutiquehearing.net/"
   to = "https://boutiquehearing.com/"
