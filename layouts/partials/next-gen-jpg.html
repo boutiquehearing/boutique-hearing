@@ -1,14 +1,15 @@
-{{ $image := (.Resources.GetMatch (index .Params.seo.featured_image)) }}
-{{ $smallwebp := $image.Resize "400x q80 webp" }}
-{{ $mediumwebp := $image.Resize "800x q80 webp" }}
-{{ $smallavif := $image.Resize "400x q55 avif" }}
-{{ $mediumavif := $image.Resize "800x q55 avif" }}
-{{ $smalljpg := $image.Resize "400x q80" }}
-{{ $mediumjpg := $image.Resize "800x q80" }}
+{{/* Resolution and resizing are inside `with` so a missing or mis-filed
+     image renders nothing instead of crashing the build with
+     "nil pointer evaluating resource.Resource.Resize". */}}
+{{ $seo := .Params.seo | default dict }}
+{{ with $seo.featured_image }}
+  {{ with $.Resources.GetMatch . }}
 <picture>
-  <source sizes="50vw" srcset="{{ $smallavif.RelPermalink }} 500w, {{ $mediumavif.RelPermalink }} 800w" type="image/avif" >
-  <source sizes="50vw" srcset="{{ $smallwebp.RelPermalink }} 500w, {{ $mediumwebp.RelPermalink }} 800w" type="image/webp" >
-  <source sizes="50vw" srcset="{{ $smalljpg.RelPermalink }} 500w, {{ $smalljpg.RelPermalink }} 800w" type="image/jpg" >
+  <source sizes="50vw" srcset="{{ (.Resize "400x q55 avif").RelPermalink }} 500w, {{ (.Resize "800x q55 avif").RelPermalink }} 800w" type="image/avif" >
+  <source sizes="50vw" srcset="{{ (.Resize "400x q80 webp").RelPermalink }} 500w, {{ (.Resize "800x q80 webp").RelPermalink }} 800w" type="image/webp" >
+  <source sizes="50vw" srcset="{{ (.Resize "400x q80").RelPermalink }} 500w, {{ (.Resize "400x q80").RelPermalink }} 800w" type="image/jpg" >
   <img loading="lazy"
-      src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .Params.seo.featured_image_alt }}" class="blog-card__image">
+      src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $seo.featured_image_alt }}" class="blog-card__image">
 </picture>
+  {{ end }}
+{{ end }}
