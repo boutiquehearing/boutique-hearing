@@ -1,9 +1,59 @@
 {{ define "main" }}
     <div class="post-content lane-wide container padding-top-4 padding-bottom-4">
         <h1>{{ .Title }}</h1>
-        {{ if .Params.image }}
-        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="featured-image padding-bottom-2">
+
+        {{/* Hero image.
+
+             Was: <img src="{{ .Params.image }}"> — a bare relative filename that
+             resolved only because Hugo copies page-bundle resources next to
+             index.html, bypassed the image pipeline entirely, and served the
+             full-size original on every post page.
+
+             Now resolved as a bundle resource and run through the pipeline.
+             The nested `with` also means a post whose image is missing or
+             mis-filed renders without one instead of failing the build. */}}
+        {{ with .Params.image }}
+          {{ with $.Resources.GetMatch . }}
+
+            {{/* .featured-image sits in .lane-wide (max-width 40em) at a fixed
+                 400px height, so roughly 680 CSS px is 1x and 1360 is 2x.
+                 Never ask for more than the original width: most of these
+                 files are 768px or smaller, and upscaling would cost bytes
+                 without adding detail. */}}
+            {{ $w1 := cond (gt .Width 680) 680 .Width }}
+            {{ $w2 := cond (gt .Width 1360) 1360 .Width }}
+
+            {{ $avif := .Resize (printf "%dx q55 avif" $w1) }}
+            {{ $webp := .Resize (printf "%dx q80 webp" $w1) }}
+            {{ $jpg  := .Resize (printf "%dx q80" $w1) }}
+
+            {{ $avifSet := printf "%s %dw" $avif.RelPermalink $w1 }}
+            {{ $webpSet := printf "%s %dw" $webp.RelPermalink $w1 }}
+            {{ $jpgSet  := printf "%s %dw" $jpg.RelPermalink  $w1 }}
+
+            {{ if gt $w2 $w1 }}
+              {{ $avif2 := .Resize (printf "%dx q55 avif" $w2) }}
+              {{ $webp2 := .Resize (printf "%dx q80 webp" $w2) }}
+              {{ $jpg2  := .Resize (printf "%dx q80" $w2) }}
+              {{ $avifSet = printf "%s, %s %dw" $avifSet $avif2.RelPermalink $w2 }}
+              {{ $webpSet = printf "%s, %s %dw" $webpSet $webp2.RelPermalink $w2 }}
+              {{ $jpgSet  = printf "%s, %s %dw" $jpgSet  $jpg2.RelPermalink  $w2 }}
+            {{ end }}
+
+            {{ $sizes := "(min-width: 760px) 680px, calc(100vw - 40px)" }}
+            <picture>
+              <source sizes="{{ $sizes }}" srcset="{{ $avifSet }}" type="image/avif">
+              <source sizes="{{ $sizes }}" srcset="{{ $webpSet }}" type="image/webp">
+              <source sizes="{{ $sizes }}" srcset="{{ $jpgSet }}" type="image/jpeg">
+              <img src="{{ $jpg.RelPermalink }}"
+                   width="{{ $jpg.Width }}" height="{{ $jpg.Height }}"
+                   alt="{{ with $.Params.image_alt }}{{ . }}{{ else }}{{ $.Title }}{{ end }}"
+                   class="featured-image padding-bottom-2">
+            </picture>
+
+          {{ end }}
         {{ end }}
+
         {{ .Content  }}
         {{ partial "blog/share-buttons" . }}
         {{ partial "blog/post-navigation" . }}
