@@ -6,22 +6,19 @@
     </div>
 </section>
 {{ end }}
-{{ $ctaimage := (.Resources.GetMatch (index .Params.cta.cta_image)) }}
-{{ $ctasmallwebp := $ctaimage.Resize "600x q80 webp" }}
-{{ $ctamediumwebp := $ctaimage.Resize "1000x q80 webp" }}
-{{ $ctalargewebp := $ctaimage.Resize "1400x q80 webp" }}
-{{ $ctaextralargewebp := $ctaimage.Resize "1800x q80 webp" }}
-{{ $ctasmalljpg := $ctaimage.Resize "600x q80" }}
-{{ $ctamediumjpg := $ctaimage.Resize "1000x q80" }}
-{{ $ctalargejpg := $ctaimage.Resize "1400x q80" }}
-{{ $ctaextralargejpg := $ctaimage.Resize "1800x q80" }}
-
-{{ $heroClass := lower .Page.Title }}
+{{/* Resolution and resizing are inside `with` so a missing or mis-filed
+     image renders nothing instead of crashing the build with
+     "nil pointer evaluating resource.Resource.Resize". */}}
+{{ with .Params.cta.cta_image }}
+  {{ with $.Resources.GetMatch . }}
+{{ $heroClass := lower $.Page.Title }}
 <div class="fade-up cta-image-wrapper {{ anchorize $heroClass }}-image">
-  <picture> 
-    <source sizes="100vw" srcset="{{ $ctasmallwebp.RelPermalink }} 600w, {{ $ctamediumwebp.RelPermalink }} 1000w, {{ $ctalargewebp.RelPermalink }} 1400w, {{ $ctaextralargewebp.RelPermalink }} 1600w" type="image/webp" > 
-    <source sizes="100vw" srcset="{{ $ctasmalljpg.RelPermalink }} 600w, {{ $ctamediumjpg.RelPermalink }} 1000w, {{ $ctalargejpg.RelPermalink }} 1400w, {{ $ctaextralargejpg.RelPermalink }} 1600w" type="image/jpg" > 
-    <img src="{{ $ctaimage.RelPermalink }}" alt="" width="{{ $ctaimage.Width }}" height="{{ $ctaimage.Height }}" class="cta-image" loading="lazy">
+  <picture>
+    <source sizes="100vw" srcset="{{ (.Resize "600x q80 webp").RelPermalink }} 600w, {{ (.Resize "1000x q80 webp").RelPermalink }} 1000w, {{ (.Resize "1400x q80 webp").RelPermalink }} 1400w, {{ (.Resize "1800x q80 webp").RelPermalink }} 1600w" type="image/webp" >
+    <source sizes="100vw" srcset="{{ (.Resize "600x q80").RelPermalink }} 600w, {{ (.Resize "1000x q80").RelPermalink }} 1000w, {{ (.Resize "1400x q80").RelPermalink }} 1400w, {{ (.Resize "1800x q80").RelPermalink }} 1600w" type="image/jpg" >
+    <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" class="cta-image" loading="lazy">
   </picture>
   <div class="cityline"></div>
 </div>
+  {{ end }}
+{{ end }}

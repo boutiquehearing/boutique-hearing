@@ -1,19 +1,23 @@
-{{ $image := (.Resources.GetMatch (index .Params.image)) }}
-{{ $smallwebp := $image.Resize "600x q80 webp" }}
-{{ $smalljpg := $image.Resize "600x q80" }}
+{{/* Image resolution and resizing happen inside `with`. Previously .Resize was
+     called at the top of the file, before the {{ if $has_image }} guard below
+     it, so the guard never protected anything: a post with a missing or empty
+     `image` crashed the whole build with "nil pointer evaluating
+     resource.Resource.Resize". The CMS marks the image field optional, so a
+     post created without a photo would have taken the site down. */}}
 <article class="fade-up blog-summary" role="article">
     <a href="{{ .Permalink }}" class="blog-summary__link">
       <div class="flex flex-column flex-row-m">
         <div class="w-100 w-30-m">
           <div class="blog-summary__image-wrap">
-            {{ $has_image := .Params.image }}
-            {{ if $has_image }}
-            <picture>
-              <source sizes="50vw" srcset="{{ $smallwebp.RelPermalink }}" type="image/webp" >
-              <source sizes="50vw" srcset="{{ $smalljpg.RelPermalink }}" type="image/jpg" >
-              <img loading="lazy" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .Params.image_alt }}" class="blog-summary__img img-responsive zoom-images">
-            </picture>
-            {{  end }}
+            {{ with .Params.image }}
+              {{ with $.Resources.GetMatch . }}
+              <picture>
+                <source sizes="50vw" srcset="{{ (.Resize "600x q80 webp").RelPermalink }}" type="image/webp" >
+                <source sizes="50vw" srcset="{{ (.Resize "600x q80").RelPermalink }}" type="image/jpg" >
+                <img loading="lazy" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.image_alt }}" class="blog-summary__img img-responsive zoom-images">
+              </picture>
+              {{ end }}
+            {{ end }}
           </div>
         </div>
         <div class="w-100 w-70-m">

@@ -1,14 +1,15 @@
-{{ $image := .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) }}
-{{ $smallwebp := $image.Resize "600x webp" }}
-{{ $mediumwebp := $image.Resize "900x webp" }}
-{{ $bigwebp := $image.Resize "1200x webp" }}
-{{ $smalljpg := $image.Resize "600x" }}
-{{ $mediumjpg := $image.Resize "900x" }}
-{{ $bigjpg := $image.Resize "1200x" }}
+{{/* Markdown image render hook. Guarded because a CMS author can easily write
+     ![alt](typo.jpg) in a post body; unguarded, that nil resource crashed the
+     whole build. A missing file now renders a plain <img> so the mistake is
+     visible on the page rather than fatal. */}}
 {{ $alt := .PlainText | safeHTML }}
+{{ with .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) }}
 <picture>
-    <source sizes="100vw" srcset="{{ $smallwebp.RelPermalink }} 480w, {{ $mediumwebp.RelPermalink }} 768w, {{ $bigwebp.RelPermalink }} 1024w" type="image/webp" >
-    <source sizes="100vw" srcset="{{ $smalljpg.RelPermalink }} 480w, {{ $mediumjpg.RelPermalink }} 768w, {{ $bigjpg.RelPermalink }} 1024w" type="image/jpg" >
+    <source sizes="100vw" srcset="{{ (.Resize "600x webp").RelPermalink }} 480w, {{ (.Resize "900x webp").RelPermalink }} 768w, {{ (.Resize "1200x webp").RelPermalink }} 1024w" type="image/webp" >
+    <source sizes="100vw" srcset="{{ (.Resize "600x").RelPermalink }} 480w, {{ (.Resize "900x").RelPermalink }} 768w, {{ (.Resize "1200x").RelPermalink }} 1024w" type="image/jpg" >
     <img loading="lazy"
-        src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $alt }}">
+        src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}">
 </picture>
+{{ else }}
+<img loading="lazy" src="{{ .Destination | safeURL }}" alt="{{ $alt }}">
+{{ end }}

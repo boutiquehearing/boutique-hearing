@@ -1,18 +1,18 @@
-{{ $featuredblogimage := (.Resources.GetMatch (index .Params.image)) }}
-{{ $featuredsmallwebp := $featuredblogimage.Resize "600x q80 webp" }}
-{{ $featuredsmalljpg := $featuredblogimage.Resize "600x q80" }}
+{{/* See the note in _default/article.html: resizing must happen inside the
+     guard, or a post with no image fails the entire build. */}}
 <article class="fade-up blog-summary">
     <a href="{{ .Permalink }}" class="blog-summary__link">
       <div class="blog-summary__image-wrap">
-        {{ $has_image := .Params.image }}
-        {{ if $has_image }}
-        <picture>
-          <source sizes="50vw" srcset="{{ $featuredsmallwebp.RelPermalink }}" type="image/webp" >
-          <source sizes="50vw" srcset="{{ $featuredsmalljpg.RelPermalink }}" type="image/jpg" >
-          <img loading="lazy"
-              src="{{ $featuredblogimage.RelPermalink }}" width="{{ $featuredblogimage.Width }}" height="{{ $featuredblogimage.Height }}" alt="{{ .Params.image_alt }}" class="blog-summary__img img-responsive zoom-images">
-        </picture>
-        {{  end }}
+        {{ with .Params.image }}
+          {{ with $.Resources.GetMatch . }}
+          <picture>
+            <source sizes="50vw" srcset="{{ (.Resize "600x q80 webp").RelPermalink }}" type="image/webp" >
+            <source sizes="50vw" srcset="{{ (.Resize "600x q80").RelPermalink }}" type="image/jpg" >
+            <img loading="lazy"
+                src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Params.image_alt }}" class="blog-summary__img img-responsive zoom-images">
+          </picture>
+          {{ end }}
+        {{ end }}
       </div>
       <div class="blog-summary__content">
         <h3 class="blog-summary__title g4 text-primary">{{ .Title }}</h3>
