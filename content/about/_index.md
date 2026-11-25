@@ -28,13 +28,12 @@ why_boutique:
         - item: All services are completed in the comfort of your home or office
         - item: Less time out of your schedule
         - item: No need to rely on others for a ride
-        - item: Hearing aid supplies are shipped to you
 
     - heading: Precision
       benefit_list: 
-        - item: Multiple instruments are available for demonstration to help make your selection
-        - item: Instruments are programmed in the environment where they will be used
-        - item: Options are available to have your instruments programmed in multiple environments (home, office, favorite restaurant, etc.)
+        - item: Multiple hearing aids are available for demonstration to help make your selection
+        - item: Hearing aids are programmed in the environment where they will be used
+        - item: Options are available to have your hearing aids programmed in multiple environments (home, office, favorite restaurant, etc.)
 
     - heading: Customization
       benefit_list: 

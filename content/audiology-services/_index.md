@@ -26,35 +26,33 @@ service_tiers:
     subhead: Instead of setting our pricing based on the hearing aid, the price is based on the service tier that best fits your needs. You only pay for the services you require.
     service_tiers:
         - heading: Tier One
-          subhead: The White Glove Service Package
+          subhead: The Platinum Service Plan
           service_list: 
-          - item: Hearing aid fitting
+          - item: Hearing aid fitting with Real-Ear Measurements
           - item: "Repair Warranty/ L&D Warranty: 3 yrs"
-          - item: "Extended Warranty+ home visits for 5yr"
-          - item: "Annual Hearing Evaluation for 5 years"
-          - item: Hearing Aid Charger or Batteries (5 yrs)
+          - item: Home visit every 3 months for 5 years
+          - item: Bi-Annual Hearing Evaluation
           - item: Hearing Aid Supplies (5 yrs)
           - item: Loaner Hearing Aids (during repairs)
-          - item: Dehumidifier
           - item: Choice of one HA Accessory
-          - item: Discounts on future hearing aid purchases
+          - item: Discounts on future hearing aids if purchased during service plan
 
         - heading: Tier Two
-          subhead: Basic Package with Exceptional Service
+          subhead: The Signature Plan
           service_list: 
-          - item: Hearing aid fitting
+          - item: Hearing aid fitting with Real-Ear Measurements
           - item: "Repair Warranty/ L&D Warranty: 3 yrs"
-          - item: "Home visits: 2 per year for 3 years"
-          - item: "Annual Hearing Evaluation for 3 years"
-          - item: Hearing Aid Charger or Batteries (3 yrs)
+          - item: Home visits every 6 months for 3 years
+          - item: Bi-Annual Hearing Evaluation
           - item: Hearing Aid Supplies (3 yrs)
 
         - heading: Tier Three
           subhead: A la Carte Package
           service_list: 
-          - item: Hearing aid fitting
+          - item: Hearing aid fitting with Real-Ear Measurements
           - item: "Repair Warranty/ L&D Warranty: 3 yrs"
-          - item: "Two follow up fitting appointments"
+          - item: Follow up appointment 2-3 weeks after fitting
+          - item: Future appointments as needed include service/visit fee
 
 additional_services:
   heading: Additional Services
