@@ -5,5 +5,11 @@
         <span class="underline-left"></span>
     </div>
 </section>
+{{ with site.Params.googleReviewUrl }}
+<section class="container padding-bottom-6">
+    <p>Already a client? If we have helped you hear better, a short Google review helps other people find us.</p>
+    <a href="{{ . }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Leave us a Google review<span class="screen-reader-text"> (opens in a new tab)</span></a>
+</section>
+{{ end }}
 {{ partial "blog/blog-feed" . }}
 {{ end }}
