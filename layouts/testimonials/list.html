@@ -6,7 +6,12 @@
         <div class="flex flex-column flex-row-m">
             <div class="w-100 w-50-m">
                 <p>{{ .copy }}</p>
-                <a href="/contact/" class="btn btn-primary">{{ .button_text }}</a>
+                <div class="flex flex-wrap gap-sm margin-top-2">
+                    <a href="/contact/" class="btn btn-primary">{{ .button_text }}</a>
+                    {{ with site.Params.googleReviewUrl }}
+                    <a href="{{ . }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Leave us a Google review<span class="screen-reader-text"> (opens in a new tab)</span></a>
+                    {{ end }}
+                </div>
             </div>
         {{ end }}
             <div class="w-100 w-50-m">

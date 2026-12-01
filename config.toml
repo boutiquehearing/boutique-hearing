@@ -22,6 +22,9 @@ summaryLength = 30
   address = " "
   googleMapLocation = ""
   disallowSearchEngines = false
+  # Google Business review link. Derived from the listing's data ID.
+  # Clearing this removes the review buttons everywhere; nothing else breaks.
+  googleReviewUrl = "https://search.google.com/local/writereview?placeid=ChIJfcp2CwHTD4gRC2o6a1UtjmY"
   minifyBundles = true
 
 # add redirects/headers
