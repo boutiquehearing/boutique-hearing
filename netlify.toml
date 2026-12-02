@@ -1,8 +1,23 @@
-[context.production.environment]
+# Build environment.
+#
+# Set globally rather than per-context. Previously HUGO_VERSION was declared
+# on production and deploy-preview only, so a branch deploy would have built
+# with whatever Hugo Netlify happens to default to - a version where
+# css.PostCSS or site.Params.social may not exist, which is a confusing way
+# to discover a problem.
+#
+# Hugo EXTENDED is required: layouts/partials/head.html pipes main.scss
+# through toCSS, which only the extended build provides. Netlify installs the
+# extended build for modern versions; if that ever changes, the failure shows
+# up as a TOCSS error naming the missing feature.
+#
+# NODE_VERSION is pinned to the version the toolchain was verified against.
+# PostCSS 8.5, autoprefixer 10.6 and purgecss 8 all need a current Node, and
+# leaving it unset means inheriting whatever Netlify's default happens to be
+# on the day.
+[build.environment]
   HUGO_VERSION = "0.166.0"
-
-[context.deploy-preview.environment]
-  HUGO_VERSION = "0.166.0"
+  NODE_VERSION = "24"
 
 [build]
   command = "hugo"
