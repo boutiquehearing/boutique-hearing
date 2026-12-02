@@ -56,16 +56,12 @@ service_tiers:
 
 additional_services:
   heading: Additional Services
-  subhead: Boutique Hearing offers a variety of services for all of your hearing needs. Below is a list of our additional services.
+  subhead: Boutique Hearing offers a variety of services for all your hearing needs. Below is a list of our additional services.
   additional_services_list:
   - item: Assistive listening device selection and fittings
   - item: Loaner hearing aid services
-  - item: Aural rehabilitation
   - item: Hearing loss prevention including custom noise plugs, sleep plugs, musician ear plugs, in-ear monitors and swim plugs
-  - item: Tinnitus management
   - item: Cerumen removal
-  - item: Consulting services
-  - item: Supplies available to be shipped to your home (batteries, cleaning tools, wax traps, etc.)
 
 service_testimonial:
   heading: Our Clients Say it Best...
