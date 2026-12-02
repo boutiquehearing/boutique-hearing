@@ -7,6 +7,10 @@
 # Each section becomes one embedded YouTube playlist. New videos appear on the
 # website automatically whenever they are added to that playlist on YouTube.
 #
+# The heading shown on the website is read from YouTube, so renaming a
+# playlist there renames it on the site at the next build. The `title` below
+# is only a fallback, used if the playlist is private or deleted.
+#
 # HOW TO FIND A PLAYLIST ID
 #   Open the playlist on YouTube. The address looks like:
 #     https://www.youtube.com/playlist?list=PLabc123def456ghi789
@@ -16,6 +20,7 @@
 # A section with an empty playlist_id is skipped entirely, so it is safe to
 # leave placeholders here until a playlist is ready.
 #
+# title   - fallback name only. Normally the name comes from YouTube.
 # poster  - image shown before the video loads, from static/images/
 # poster_video_id - alternatively, use a video's own thumbnail. This is the
 #           part after "v=" in a normal YouTube watch address.
