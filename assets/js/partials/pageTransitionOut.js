@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import prefersReducedMotion from "./reducedMotion";
 
 function pageTransitionOut({ container }) {
     const mobileNav = document.querySelector(".nav-list");
@@ -11,7 +12,7 @@ function pageTransitionOut({ container }) {
 
     return gsap.to(".site-main", {
         autoAlpha: 0,
-        duration: .2,
+        duration: prefersReducedMotion() ? 0 : .2,
         ease: "Expo.easeInOut",
     });
 }
