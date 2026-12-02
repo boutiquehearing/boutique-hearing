@@ -1,0 +1,73 @@
+{{ define "main" }}
+<section class="container padding-top-10 padding-bottom-4">
+  {{ with .Params.intro }}
+  <h2 class="primary-text">{{ .heading }}</h2>
+  <p class="g5">{{ .subhead }}</p>
+  <p>{{ .copy }}</p>
+  {{ end }}
+</section>
+
+{{/* Sections come from data/videos.yml so they can be added, removed or
+     reordered without touching this template. A section with an empty
+     playlist_id is skipped, which lets placeholders sit in the data file
+     while playlists are still being filled in on YouTube. */}}
+
+{{ $anyReady := false }}
+{{ range hugo.Data.videos.groups }}
+  {{ if gt (len (where .sections "playlist_id" "!=" "")) 0 }}{{ $anyReady = true }}{{ end }}
+{{ end }}
+
+{{ if $anyReady }}
+  {{ range hugo.Data.videos.groups }}
+    {{ $ready := where .sections "playlist_id" "!=" "" }}
+    {{ if gt (len $ready) 0 }}
+    <section class="container padding-bottom-8 video-group">
+      <h3 class="g3 video-group__heading">{{ .heading }}</h3>
+      {{ with .intro }}<p class="video-group__intro">{{ . }}</p>{{ end }}
+
+      <div class="video-grid">
+        {{ range $ready }}
+        <div class="video-section">
+          <h4 class="video-section__title">{{ .title }}</h4>
+
+          {{/* Click-to-load facade. The real iframe is inserted only on
+               click, so a page of several playlists does not boot that many
+               YouTube players on load. The click handler is registered
+               globally in main.js via delegation, because Barba swaps this
+               container out and an inline script here would never run
+               again after the first page load. */}}
+          <button type="button"
+                  class="video-facade{{ if not (or .poster .poster_video_id) }} video-facade--plain{{ end }}"
+                  data-playlist="{{ .playlist_id }}"
+                  data-title="{{ .title }}"
+                  aria-label="Play {{ .title }} tutorial videos">
+            <span class="video-facade__media">
+              {{ if .poster }}
+                <img class="video-facade__poster" src="{{ printf "/images/%s" .poster | relURL }}" alt="" loading="lazy" width="500" height="265">
+              {{ else if .poster_video_id }}
+                <img class="video-facade__poster" src="https://i.ytimg.com/vi/{{ .poster_video_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+              {{ end }}
+              <span class="video-facade__play" aria-hidden="true"></span>
+            </span>
+            <span class="video-facade__label">Watch {{ .title }} videos</span>
+          </button>
+
+          <noscript>
+            <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={{ .playlist_id }}" target="_blank" rel="noopener noreferrer">
+              Watch the {{ .title }} playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
+            </a>
+          </noscript>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  {{ end }}
+{{ else }}
+  <section class="container padding-bottom-10">
+    <p class="g5">Our tutorial videos are being filmed at the moment and will appear here shortly. In the meantime, please <a href="/contact/">get in touch</a> and we will walk you through anything you need.</p>
+  </section>
+{{ end }}
+
+{{ partial "cta" . }}
+{{ end }}
