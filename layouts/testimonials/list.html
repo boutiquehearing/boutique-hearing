@@ -22,7 +22,9 @@
         {{ range $paginator.Pages }}
         <div class="fade-up testimonial">
             <h3>{{ .Title }}</h3>
-            <p>{{ .Content | markdownify }}</p>
+            {{/* .Content is already rendered HTML, so it needs neither
+                 markdownify nor a <p> wrapper. */}}
+            {{ .Content }}
         </div>
         {{ end }}
     </section>

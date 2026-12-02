@@ -3,7 +3,9 @@
        {{ with .Params.intro }}
         <h2 class="primary-text">{{ .heading }}</h2>
         <p class="g5">{{ .subhead }}</p>
-        <p>{{ .copy | markdownify }}</p>
+        {{/* No wrapping <p>. This copy is several paragraphs and
+             markdownify emits its own, so wrapping it produced <p><p>. */}}
+        {{ .copy | markdownify }}
         {{ end }}
         </div>
         {{ partial "next-gen-jpg" . }}

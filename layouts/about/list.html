@@ -5,7 +5,9 @@
         <p class="g5">{{ .subhead }}</p>
         <div class="flex flex-column flex-row-m">
             <div class="markdown-copy w-100 w-50-m">
-                <p>{{ .copy | markdownify }}</p>
+                {{/* markdownify emits its own paragraphs; wrapping it
+                     produced <p><p>. */}}
+                {{ .copy | markdownify }}
             </div>
         {{ end }}
             <div class="w-100 w-50-m">
