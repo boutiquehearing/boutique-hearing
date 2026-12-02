@@ -1,0 +1,154 @@
+// Video page
+//
+// Deliberately does NOT reuse the site's .aspect-ratio (padding-bottom
+// 56.25%). A "videoseries" playlist embed renders a playlist panel as well
+// as the video - beside it on wide screens, stacked above it on narrow ones
+// - so a plain 16:9 box either squashes the video or clips the panel.
+//
+// The page also deliberately omits .fade-up. Scroll reveals fight iframes,
+// which change height as they load and invalidate ScrollTrigger's cached
+// positions, and this audience is the one the "no scroll-driven reveals"
+// guidance exists for.
+
+.video-group__heading {
+  margin-bottom: 0.5rem;
+}
+
+.video-group__intro {
+  margin: 0 0 3rem 0;
+  max-width: 60ch;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 31.25px;
+  gap: clamp(20px, 4vw, 31.25px);
+
+  @include breakpoint(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include breakpoint(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.video-section__title {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+// A section becomes full width once its player is open, so the video and its
+// playlist panel get as much room as possible.
+.video-section--playing {
+  @include breakpoint(sm) {
+    grid-column: 1 / -1;
+  }
+}
+
+// ---- click-to-load facade -------------------------------------------------
+
+.video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid $lightGray;
+  border-radius: 4px;
+  background: $white;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primaryColor;
+    box-shadow: 0 0 12px 2px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// The media block keeps a consistent 16:9 footprint whether or not a poster
+// image was supplied, so the play button always sits over artwork rather
+// than over the text label.
+.video-facade__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  background: $secondaryColor;
+}
+
+.video-facade__poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: $white;
+}
+
+.video-facade__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(5, 1, 0, 0.65);
+  transition: background 0.2s ease-in-out;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 11px 0 11px 18px;
+    border-color: transparent transparent transparent $white;
+  }
+}
+
+.video-facade:hover .video-facade__play,
+.video-facade:focus-visible .video-facade__play {
+  background: $primaryColor;
+}
+
+.video-facade__label {
+  display: block;
+  padding: 1rem;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: $darkGray;
+  text-align: center;
+}
+
+// ---- the real embed, inserted on click ------------------------------------
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  height: 0;
+  // Narrow screens stack the playlist panel above the video, so more height
+  // is needed. Worth re-checking against a populated playlist.
+  padding-bottom: 100%;
+
+  @include breakpoint(sm) {
+    padding-bottom: 75%;
+  }
+  @include breakpoint(md) {
+    padding-bottom: 56.25%;
+  }
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}

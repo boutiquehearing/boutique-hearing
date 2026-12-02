@@ -134,6 +134,58 @@ function homepageAnimations() {
 // Fonts and late layout shifts land after images, so recompute once more.
 window.addEventListener("load", () => ScrollTrigger.refresh());
 
+// Click-to-load YouTube playlist facade for the video page.
+//
+// Delegated on `document` deliberately. Barba removes and replaces the
+// <main> container on every in-site navigation, so a handler bound to the
+// buttons themselves would stop working after the first page. <body> is
+// never swapped, so a document-level listener survives.
+//
+// Loading the real players only on click matters here: each YouTube embed
+// pulls roughly half a megabyte and its own copy of the player, so a page
+// of eight playlists would otherwise cost several megabytes and seconds of
+// blocked main thread before anyone presses play.
+document.addEventListener("click", function (event) {
+    const facade = event.target.closest(".video-facade");
+    if (!facade) {
+        return;
+    }
+
+    const playlist = facade.getAttribute("data-playlist");
+    if (!playlist) {
+        return;
+    }
+
+    const title = facade.getAttribute("data-title") || "Hearing aid";
+    const section = facade.closest(".video-section");
+
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/videoseries?list=" +
+        encodeURIComponent(playlist) + "&autoplay=1&rel=0";
+    iframe.title = title + " tutorial videos";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+
+    const wrap = document.createElement("div");
+    wrap.className = "video-embed";
+    wrap.appendChild(iframe);
+
+    // Give the open player the full row so the video and its playlist panel
+    // have as much room as possible.
+    if (section) {
+        section.classList.add("video-section--playing");
+    }
+
+    facade.replaceWith(wrap);
+
+    // The button that had focus has just been removed, which would strand a
+    // keyboard user, so move focus into the player.
+    iframe.focus();
+
+    // Positions below this point have just changed by a lot.
+    ScrollTrigger.refresh();
+});
+
 function trackPageview() {
     // The gtag('config') call in head.html only fires on a hard load, so
     // client-side Barba navigations need an explicit GA4 page_view event.
