@@ -18,7 +18,14 @@
   margin: 0;
   overflow: visible;
   padding: 10px;
-  outline: none;
+
+  // Was `outline: none` with nothing replacing it, so a keyboard user
+  // tabbing to the mobile menu button got no visual cue at all. :focus-visible
+  // keeps the ring off for mouse users while restoring it for keyboard.
+  &:focus-visible {
+    outline: 3px solid $white;
+    outline-offset: 2px;
+  }
   @include breakpoint(md) {
     display: none;
   }
