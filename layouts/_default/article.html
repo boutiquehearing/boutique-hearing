@@ -24,7 +24,7 @@
           <div class="blog-summary__content">
             <h3 class="blog-summary__title g4">{{ .Title }}</h3>
             <p class="blog-summary__summary">
-              {{ if .Description }}{{ .Description  | truncate 125 }}{{ else }}{{ .Content | truncate 125 }}{{ end }}
+              {{ (or .Description .Content) | plainify | htmlUnescape | truncate 125 }}
             </p>
             <span class="blog-summary__read-more">
               Read More {{ partial "svg-icons/arrow-right.svg" . }}
