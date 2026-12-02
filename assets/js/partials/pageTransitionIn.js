@@ -1,9 +1,10 @@
 import { gsap } from "gsap";
+import prefersReducedMotion from "./reducedMotion";
 
 function pageTransitionIn({ container }) {
     gsap.from(".site-main", {
         autoAlpha: 0,
-        duration: .3,
+        duration: prefersReducedMotion() ? 0 : .3,
         ease: "Expo.easeInOut",
     });
 }

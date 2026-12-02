@@ -3,7 +3,7 @@ import barbaPrefetch from '@barba/prefetch';
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import '@justinribeiro/lite-youtube';
-import { pageTransitionOut, pageTransitionIn, contentAnimation, updateMenu } from './partials';
+import { pageTransitionOut, pageTransitionIn, contentAnimation, updateMenu, prefersReducedMotion } from './partials';
 
 barba.use(barbaPrefetch);
 gsap.registerPlugin(ScrollTrigger);
@@ -65,6 +65,13 @@ function updateAria() {
 const selectAll = (e) => document.querySelectorAll(e);
 
 function fadeInContent() {
+    // Create no tweens at all when reduced motion is requested. .fade-up
+    // resolves to opacity: 1 in CSS, so skipping the animation leaves the
+    // content visible rather than hidden.
+    if (prefersReducedMotion()) {
+        return;
+    }
+
     gsap.utils.toArray(".fade-up").forEach((fade) => {
         // Leave anything already at or above the fold alone. Animating it
         // flashes on load, and it is the case most likely to be stranded at

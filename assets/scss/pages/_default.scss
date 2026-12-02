@@ -4,7 +4,9 @@
   width: auto;
   display: block;
   top: -100px;
-  background: $primaryColor;
+  // $primaryColor behind white text is 2.88:1, under the 4.5 minimum.
+  // $darkGray takes it to roughly 10:1. Only visible when focused.
+  background: $darkGray;
   color: $white;
   padding: 20px;
   z-index: 1000000000;

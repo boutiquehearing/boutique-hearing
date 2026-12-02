@@ -9,19 +9,29 @@
   }
   &__nav-list {
     display: flex;
+    // Let the list wrap onto more rows rather than letting each link wrap
+    // inside itself. Without this the phone number broke across three lines
+    // as "P: 773- / 454- / 4740", which is less readable than the 10px text
+    // this replaced.
+    flex-wrap: wrap;
+    justify-content: flex-end;
     padding: 0;
   }
   &__nav-list-item {
     list-style-type: none;
-    padding: 0 1rem;
+    padding: 0.4rem 1rem;
     a {
       color: $lightGray;
       text-decoration: none;
-      font-size: 1rem;
+      // Was 1rem, which is 10px because the root font-size is 62.5%. This
+      // bar holds the phone number, likely the most-used link on the site
+      // for this audience, and 10px is far too small for it.
+      font-size: 1.4rem;
       font-weight: 700;
+      white-space: nowrap;
       transition: 0.3s ease;
       @include breakpoint(sm) {
-        font-size: 1.2rem;
+        font-size: 1.5rem;
       }
       &:hover,
       &:focus {
