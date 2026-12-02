@@ -50,6 +50,12 @@ summaryLength = 30
   isPlainText = true
   notAlternative = true
 
+# Remote fetches (the YouTube playlist names on /videos/) are cached
+# forever by default, which would freeze a playlist name at whatever it was
+# the first time it was read. An hour means any real build picks up a rename.
+[caches.getresource]
+  maxAge = "1h"
+
 [sitemap]
   changefreq = "monthly"
   filename = "sitemap.xml"

@@ -27,8 +27,23 @@
 
       <div class="video-grid">
         {{ range $ready }}
+        {{/* Section name comes from YouTube so renaming a playlist there
+             renames it here on the next build. `title` in the data file is
+             only a fallback, used if the playlist is private, deleted, or
+             YouTube is unreachable during a build - the build must never
+             fail because of this. */}}
+        {{ $pid := .playlist_id }}
+        {{ $name := .title | default "Tutorial videos" }}
+        {{ $oembed := printf "https://www.youtube.com/oembed?url=%s&format=json" (printf "https://www.youtube.com/playlist?list=%s" $pid | urlquery) }}
+        {{ with try (resources.GetRemote $oembed) }}
+          {{ with .Err }}
+            {{ warnf "videos: could not read the YouTube name for playlist %q (%s). Falling back to the name in data/videos.yml." $pid . }}
+          {{ else with .Value }}
+            {{ with (. | transform.Unmarshal).title }}{{ $name = . }}{{ end }}
+          {{ end }}
+        {{ end }}
         <div class="video-section">
-          <h4 class="video-section__title">{{ .title }}</h4>
+          <h4 class="video-section__title">{{ $name }}</h4>
 
           {{/* Click-to-load facade. The real iframe is inserted only on
                click, so a page of several playlists does not boot that many
@@ -38,9 +53,9 @@
                again after the first page load. */}}
           <button type="button"
                   class="video-facade{{ if not (or .poster .poster_video_id) }} video-facade--plain{{ end }}"
-                  data-playlist="{{ .playlist_id }}"
-                  data-title="{{ .title }}"
-                  aria-label="Play {{ .title }} tutorial videos">
+                  data-playlist="{{ $pid }}"
+                  data-title="{{ $name }}"
+                  aria-label="Play {{ $name }} tutorial videos">
             <span class="video-facade__media">
               {{ if .poster }}
                 <img class="video-facade__poster" src="{{ printf "/images/%s" .poster | relURL }}" alt="" loading="lazy" width="500" height="265">
@@ -49,12 +64,12 @@
               {{ end }}
               <span class="video-facade__play" aria-hidden="true"></span>
             </span>
-            <span class="video-facade__label">Watch {{ .title }} videos</span>
+            <span class="video-facade__label">Watch {{ $name }} videos</span>
           </button>
 
           <noscript>
-            <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={{ .playlist_id }}" target="_blank" rel="noopener noreferrer">
-              Watch the {{ .title }} playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
+            <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={{ $pid }}" target="_blank" rel="noopener noreferrer">
+              Watch the {{ $name }} playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
             </a>
           </noscript>
         </div>
