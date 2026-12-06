@@ -18,49 +18,43 @@
 #   Everything after "list=" is the playlist id.
 #
 # A section with an empty playlist_id is skipped entirely, so it is safe to
-# leave placeholders here until a playlist is ready.
+# leave placeholders here until a playlist is ready. A group whose sections
+# are all empty disappears too, heading and all.
 #
 # title   - fallback name only. Normally the name comes from YouTube.
-# poster  - image shown before the video loads, from static/images/
-# poster_video_id - alternatively, use a video's own thumbnail. This is the
-#           part after "v=" in a normal YouTube watch address.
+# poster  - image shown before the video loads, from static/images/.
+#           Use this for artwork that must not be cropped, such as a logo.
+# poster_video_id - alternatively, use a video's own YouTube thumbnail. This
+#           is the part after "v=" in a normal YouTube watch address. The
+#           thumbnail is cropped to fit, which suits a filmed shot.
 # ---------------------------------------------------------------------------
 
 groups:
   - heading: By Manufacturer
-    intro: Tutorials for the hearing aid brands we fit.
+    intro: Choose the brand of your hearing aids. Each playlist covers inserting, cleaning and charging that brand, including the versions filmed for caregivers.
     sections:
       - title: Oticon
-        playlist_id: ""
+        playlist_id: PLRvOnKrsKXxQ
         poster: oticon-logo.jpg
       - title: Phonak
-        playlist_id: ""
+        playlist_id: PLZrEPRWEOSUw
         poster: phonak-logo.jpg
       - title: ReSound
         playlist_id: ""
         poster: resound-logo.jpg
       - title: Signia
-        playlist_id: ""
+        playlist_id: PLDL6uv423AnA
         poster: signia-logo.jpg
       - title: Starkey
         playlist_id: ""
         poster: starkey-logo.jpg
       - title: Widex
-        playlist_id: ""
+        playlist_id: PLDSMusMzjURc
         poster: widex-logo.jpg
 
-  - heading: By Style
-    intro: Tutorials grouped by the type of hearing aid you wear.
+  - heading: About the Book
+    intro: Dr. Corbett wrote A Sound Choice to explain how the ear and the brain work together to hear, and what can be done when that changes.
     sections:
-      - title: Behind-the-Ear (BTE)
-        playlist_id: ""
-        poster_video_id: ""
-      - title: Receiver-in-Canal (RIC)
-        playlist_id: ""
-        poster_video_id: ""
-      - title: In-the-Ear (ITE)
-        playlist_id: ""
-        poster_video_id: ""
-      - title: In-the-Canal (ITC and CIC)
-        playlist_id: ""
-        poster_video_id: ""
+      - title: A Sound Choice
+        playlist_id: PLIihU1aAaYgM
+        poster_video_id: D1I-5x3HPJQ

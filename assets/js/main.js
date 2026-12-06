@@ -169,9 +169,19 @@ document.addEventListener("click", function (event) {
     const iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube.com/embed/videoseries?list=" +
         encodeURIComponent(playlist) + "&autoplay=1&rel=0";
-    iframe.title = title + " tutorial videos";
+    iframe.title = title + " videos";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
+
+    // head.html carries <meta name="referrer" content="no-referrer">, which
+    // makes this request arrive at YouTube with no Referer at all. YouTube
+    // rejects an embed it cannot attribute to a host and the player renders
+    // "Video player configuration error - Error 153" instead of the video.
+    // Per-iframe referrerPolicy overrides the document policy for this one
+    // request, so the rest of the site keeps sending no referrer. This value
+    // is the one YouTube's own oEmbed markup specifies, and it sends only the
+    // origin, never the path.
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
     const wrap = document.createElement("div");
     wrap.className = "video-embed";
