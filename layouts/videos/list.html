@@ -10,7 +10,10 @@
 {{/* Sections come from data/videos.yml so they can be added, removed or
      reordered without touching this template. A section with an empty
      playlist_id is skipped, which lets placeholders sit in the data file
-     while playlists are still being filled in on YouTube. */}}
+     while playlists are still being filled in on YouTube.
+
+     Each one renders through partials/playlist-row.html, which reads the
+     playlist's contents from YouTube at build time. */}}
 
 {{ $anyReady := false }}
 {{ range hugo.Data.videos.groups }}
@@ -25,55 +28,9 @@
       <h3 class="g3 video-group__heading">{{ .heading }}</h3>
       {{ with .intro }}<p class="video-group__intro">{{ . }}</p>{{ end }}
 
-      <div class="video-grid">
-        {{ range $ready }}
-        {{/* Section name comes from YouTube so renaming a playlist there
-             renames it here on the next build. `title` in the data file is
-             only a fallback, used if the playlist is private, deleted, or
-             YouTube is unreachable during a build - the build must never
-             fail because of this. */}}
-        {{ $pid := .playlist_id }}
-        {{ $name := .title | default "Tutorial videos" }}
-        {{ $oembed := printf "https://www.youtube.com/oembed?url=%s&format=json" (printf "https://www.youtube.com/playlist?list=%s" $pid | urlquery) }}
-        {{ with try (resources.GetRemote $oembed) }}
-          {{ with .Err }}
-            {{ warnf "videos: could not read the YouTube name for playlist %q (%s). Falling back to the name in data/videos.yml." $pid . }}
-          {{ else with .Value }}
-            {{ with (. | transform.Unmarshal).title }}{{ $name = . }}{{ end }}
-          {{ end }}
-        {{ end }}
-        <div class="video-section">
-          <h4 class="video-section__title">{{ $name }}</h4>
-
-          {{/* Click-to-load facade. The real iframe is inserted only on
-               click, so a page of several playlists does not boot that many
-               YouTube players on load. The click handler is registered
-               globally in main.js via delegation, because Barba swaps this
-               container out and an inline script here would never run
-               again after the first page load. */}}
-          <button type="button"
-                  class="video-facade{{ if not (or .poster .poster_video_id) }} video-facade--plain{{ end }}"
-                  data-playlist="{{ $pid }}"
-                  data-title="{{ $name }}">
-            <span class="video-facade__media">
-              {{ if .poster }}
-                <img class="video-facade__poster" src="{{ printf "/images/%s" .poster | relURL }}" alt="" loading="lazy" width="500" height="265">
-              {{ else if .poster_video_id }}
-                <img class="video-facade__poster video-facade__poster--thumb" src="https://i.ytimg.com/vi/{{ .poster_video_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-              {{ end }}
-              <span class="video-facade__play" aria-hidden="true"></span>
-            </span>
-            <span class="video-facade__label">Watch {{ $name }} videos</span>
-          </button>
-
-          <noscript>
-            <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={{ $pid }}" target="_blank" rel="noopener noreferrer">
-              Watch the {{ $name }} playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
-            </a>
-          </noscript>
-        </div>
-        {{ end }}
-      </div>
+      {{ range $ready }}
+        {{ partial "playlist-row.html" . }}
+      {{ end }}
     </section>
     {{ end }}
   {{ end }}
