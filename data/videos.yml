@@ -34,7 +34,7 @@
 
 groups:
   - heading: By Manufacturer
-    intro: Choose the brand of your hearing aids. Each playlist covers inserting, cleaning and charging that brand, including the versions filmed for caregivers.
+    intro: Choose the brand of your hearing aids, then the video you want. Each brand has guides for inserting, cleaning and charging, including the versions filmed for caregivers.
     sections:
       - title: Oticon
         playlist_id: PLRvOnKrsKXxQ

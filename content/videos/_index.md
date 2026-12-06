@@ -7,5 +7,5 @@ seo:
 intro:
   heading: Hearing Aid Tutorials
   subhead: Short video guides for getting the most from your hearing aids.
-  copy: Pick the brand of your hearing aids below and press play. Each playlist covers inserting, cleaning and charging, and includes versions filmed for anyone helping you. If you are not sure which brand you have, bring your hearing aids to your next appointment and we will show you in person.
+  copy: Find the brand of your hearing aids below, then pick the video you need. Each brand has guides for inserting, cleaning and charging, including versions filmed for anyone helping you. If you are not sure which brand you have, bring your hearing aids to your next appointment and we will show you in person.
 ---
