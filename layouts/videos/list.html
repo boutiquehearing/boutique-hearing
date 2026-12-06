@@ -54,8 +54,7 @@
           <button type="button"
                   class="video-facade{{ if not (or .poster .poster_video_id) }} video-facade--plain{{ end }}"
                   data-playlist="{{ $pid }}"
-                  data-title="{{ $name }}"
-                  aria-label="Play {{ $name }} tutorial videos">
+                  data-title="{{ $name }}">
             <span class="video-facade__media">
               {{ if .poster }}
                 <img class="video-facade__poster" src="{{ printf "/images/%s" .poster | relURL }}" alt="" loading="lazy" width="500" height="265">

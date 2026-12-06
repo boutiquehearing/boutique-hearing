@@ -169,7 +169,7 @@ document.addEventListener("click", function (event) {
     const iframe = document.createElement("iframe");
     iframe.src = "https://www.youtube.com/embed/videoseries?list=" +
         encodeURIComponent(playlist) + "&autoplay=1&rel=0";
-    iframe.title = title + " tutorial videos";
+    iframe.title = title + " videos";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
 
