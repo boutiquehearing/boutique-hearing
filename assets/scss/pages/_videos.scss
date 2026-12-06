@@ -33,8 +33,18 @@
   }
 }
 
+// Open Sans, not the site's Allura. Every other heading on the site is a
+// decorative page or section title at 5-7rem, where a formal script reads
+// fine. These are hearing aid brand names at a fraction of that size, for
+// an audience that is largely elderly, and "Widex" set in 24px Allura is
+// genuinely hard to read. The products page makes the same call: it sets
+// each brand name as <p class="g5">, which is Open Sans because the
+// Allura rule only covers h1-h6.
 .video-section__title {
+  font-family: $primaryFont;
   font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.3;
   margin-bottom: 1rem;
 }
 
