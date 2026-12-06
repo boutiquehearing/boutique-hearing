@@ -89,6 +89,15 @@
   background: $white;
 }
 
+// YouTube only guarantees hqdefault.jpg, which is 480x360 - a 16:9 frame
+// letterboxed into a 4:3 image. Contained in a 16:9 box that would show
+// YouTube's black bars inside white pillars. Cropping back to 16:9 removes
+// exactly the bars it added. maxresdefault.jpg would be 16:9 already but
+// only exists for HD uploads, so it is not safe to depend on.
+.video-facade__poster--thumb {
+  object-fit: cover;
+}
+
 .video-facade__play {
   position: absolute;
   top: 50%;

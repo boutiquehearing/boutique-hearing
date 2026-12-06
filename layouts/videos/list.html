@@ -60,7 +60,7 @@
               {{ if .poster }}
                 <img class="video-facade__poster" src="{{ printf "/images/%s" .poster | relURL }}" alt="" loading="lazy" width="500" height="265">
               {{ else if .poster_video_id }}
-                <img class="video-facade__poster" src="https://i.ytimg.com/vi/{{ .poster_video_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                <img class="video-facade__poster video-facade__poster--thumb" src="https://i.ytimg.com/vi/{{ .poster_video_id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
               {{ end }}
               <span class="video-facade__play" aria-hidden="true"></span>
             </span>
