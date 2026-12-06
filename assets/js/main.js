@@ -136,40 +136,29 @@ function refreshScrollTriggersAfterMedia(scope) {
 function homepageAnimations() {
     fadeInContent();
     refreshScrollTriggersAfterMedia();
+    setUpPlaylists();
 }
 
 // Fonts and late layout shifts land after images, so recompute once more.
 window.addEventListener("load", () => ScrollTrigger.refresh());
 
-// Click-to-load YouTube playlist facade for the video page.
+// ---------------------------------------------------------------------------
+// Video page
 //
-// Delegated on `document` deliberately. Barba removes and replaces the
-// <main> container on every in-site navigation, so a handler bound to the
-// buttons themselves would stop working after the first page. <body> is
-// never swapped, so a document-level listener survives.
+// All three handlers below are delegated on `document` deliberately. Barba
+// removes and replaces the <main> container on every in-site navigation, so
+// anything bound to these elements directly would stop working after the
+// first page. <body> is never swapped, so a document-level listener survives.
 //
-// Loading the real players only on click matters here: each YouTube embed
-// pulls roughly half a megabyte and its own copy of the player, so a page
-// of eight playlists would otherwise cost several megabytes and seconds of
-// blocked main thread before anyone presses play.
-document.addEventListener("click", function (event) {
-    const facade = event.target.closest(".video-facade");
-    if (!facade) {
-        return;
-    }
+// Nothing here runs on page load: a YouTube player costs roughly half a
+// megabyte and its own copy of the player code, and this page shows five
+// playlists at once.
+// ---------------------------------------------------------------------------
 
-    const playlist = facade.getAttribute("data-playlist");
-    if (!playlist) {
-        return;
-    }
-
-    const title = facade.getAttribute("data-title") || "Hearing aid";
-    const section = facade.closest(".video-section");
-
+function buildYouTubeFrame(src, title) {
     const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube.com/embed/videoseries?list=" +
-        encodeURIComponent(playlist) + "&autoplay=1&rel=0";
-    iframe.title = title + " videos";
+    iframe.src = src;
+    iframe.title = title;
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
 
@@ -182,26 +171,143 @@ document.addEventListener("click", function (event) {
     // is the one YouTube's own oEmbed markup specifies, and it sends only the
     // origin, never the path.
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    return iframe;
+}
 
-    const wrap = document.createElement("div");
-    wrap.className = "video-embed";
-    wrap.appendChild(iframe);
-
-    // Give the open player the full row so the video and its playlist panel
-    // have as much room as possible.
-    if (section) {
-        section.classList.add("video-section--playing");
+// Play one video, in its playlist's stage, above the strip it came from.
+document.addEventListener("click", function (event) {
+    const card = event.target.closest(".video-card");
+    if (!card) {
+        return;
     }
 
-    facade.replaceWith(wrap);
+    const playlist = card.closest(".playlist");
+    const stage = playlist && playlist.querySelector(".playlist__stage");
+    const videoId = card.getAttribute("data-video");
+    const listId = card.getAttribute("data-playlist");
 
-    // The button that had focus has just been removed, which would strand a
-    // keyboard user, so move focus into the player.
-    iframe.focus();
+    // Without a stage to play into, the href is a real YouTube link and
+    // letting it through is the correct outcome, not a failure.
+    if (!stage || !videoId) {
+        return;
+    }
+    event.preventDefault();
+
+    const title = (card.querySelector(".video-card__title") || {}).textContent || "Video";
+
+    // `list` keeps the playlist loaded behind the single video, so the
+    // player's own next/previous controls still walk through it.
+    const src = "https://www.youtube.com/embed/" + encodeURIComponent(videoId) +
+        "?list=" + encodeURIComponent(listId || "") + "&autoplay=1&rel=0";
+
+    stage.textContent = "";
+    stage.appendChild(buildYouTubeFrame(src, title.trim()));
+    stage.hidden = false;
+
+    playlist.querySelectorAll(".video-card--current").forEach((el) => {
+        el.classList.remove("video-card--current");
+    });
+    card.classList.add("video-card--current");
+
+    stage.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "nearest"
+    });
 
     // Positions below this point have just changed by a lot.
     ScrollTrigger.refresh();
 });
+
+// The sideways scroll buttons.
+document.addEventListener("click", function (event) {
+    const nav = event.target.closest(".playlist__nav");
+    if (!nav) {
+        return;
+    }
+
+    const strip = nav.closest(".playlist__scroller").querySelector(".playlist__strip");
+    if (!strip) {
+        return;
+    }
+
+    // Just under a full view, so the card at the edge stays on screen and
+    // nobody loses their place.
+    const step = strip.clientWidth * 0.8;
+    strip.scrollBy({
+        left: nav.classList.contains("playlist__nav--prev") ? -step : step,
+        behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+});
+
+// "Show all N videos" - turns the strip into a plain wrapped grid.
+//
+// Sideways scrolling is the part of this page most likely to defeat someone
+// who is older or less confident with a computer. This is the way out of it:
+// one press and every video is visible at once, no scrolling sideways.
+document.addEventListener("click", function (event) {
+    const toggle = event.target.closest(".playlist__expand");
+    if (!toggle) {
+        return;
+    }
+
+    const playlist = toggle.closest(".playlist");
+    const expanded = playlist.classList.toggle("playlist--expanded");
+    const count = playlist.querySelectorAll(".video-card").length;
+
+    toggle.textContent = expanded
+        ? "Show fewer videos"
+        : "Show all " + count + " video" + (count === 1 ? "" : "s");
+    updatePlaylistNav(playlist);
+
+    // Rows below just moved by the height of a grid.
+    ScrollTrigger.refresh();
+});
+
+// Show the scroll buttons only on a strip that actually overflows, and grey
+// out whichever end has been reached. A one-video playlist shows neither.
+function updatePlaylistNav(playlist) {
+    const strip = playlist.querySelector(".playlist__strip");
+    const prev = playlist.querySelector(".playlist__nav--prev");
+    const next = playlist.querySelector(".playlist__nav--next");
+    const expand = playlist.querySelector(".playlist__expand");
+    if (!strip || !prev || !next) {
+        return;
+    }
+
+    const overflows = strip.scrollWidth > strip.clientWidth + 1;
+    const expanded = playlist.classList.contains("playlist--expanded");
+
+    prev.hidden = !overflows || expanded;
+    next.hidden = !overflows || expanded;
+
+    // Only worth offering the grid when there is something hidden to reveal.
+    if (expand) {
+        expand.hidden = !overflows && !expanded;
+    }
+
+    if (overflows && !expanded) {
+        prev.disabled = strip.scrollLeft <= 1;
+        next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1;
+    }
+}
+
+function setUpPlaylists() {
+    const playlists = document.querySelectorAll(".playlist");
+    playlists.forEach((playlist) => {
+        updatePlaylistNav(playlist);
+        const strip = playlist.querySelector(".playlist__strip");
+        if (strip && !strip.dataset.bound) {
+            strip.dataset.bound = "1";
+            strip.addEventListener("scroll", () => updatePlaylistNav(playlist), { passive: true });
+        }
+    });
+}
+
+// homepageAnimations() calls setUpPlaylists on first load and again after
+// every Barba navigation. Resize is the remaining case: how many cards fit
+// decides whether the strip overflows at all, so the buttons have to be
+// recomputed rather than set once.
+window.addEventListener("resize", setUpPlaylists);
 
 function trackPageview() {
     // The gtag('config') call in head.html only fires on a hard load, so
