@@ -1,0 +1,127 @@
+{{/* One playlist: its name, and a scrollable strip of the videos inside it.
+
+     The video list comes from YouTube's public playlist RSS feed, which
+     needs no API key and no credential for anyone to maintain:
+       https://www.youtube.com/feeds/videos.xml?playlist_id=PL...
+     It returns the playlist's own name plus each video's id, title and
+     thumbnail, in playlist order. Adding a video on YouTube therefore adds
+     it to this page at the next build, with no edit here.
+
+     The feed caps at 15 entries. Past that the strip shows the first 15 and
+     the "all N on YouTube" link carries the rest, so nothing is lost
+     silently - and the build warns.
+
+     If the feed cannot be read the section degrades to a single embedded
+     playlist rather than disappearing. The build must never fail over this.
+
+     Context is one `sections` entry from data/videos.yml. */}}
+
+{{ $pid := .playlist_id }}
+{{ $name := .title | default "Tutorial videos" }}
+{{ $logo := .poster }}
+{{ $posterVideo := .poster_video_id }}
+{{ $videos := slice }}
+
+{{ $feed := printf "https://www.youtube.com/feeds/videos.xml?playlist_id=%s" $pid }}
+{{ with try (resources.GetRemote $feed) }}
+  {{ with .Err }}
+    {{ warnf "videos: could not read playlist %q from YouTube (%s). Falling back to a single embedded playlist." $pid . }}
+  {{ else with .Value }}
+    {{ $data := . | transform.Unmarshal }}
+    {{ with $data.title }}{{ $name = . }}{{ end }}
+    {{ with $data.entry }}
+      {{/* One video comes back as a map, several as a slice. */}}
+      {{ $entries := . }}
+      {{ if not (reflect.IsSlice $entries) }}{{ $entries = slice $entries }}{{ end }}
+      {{ $videos = $entries }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if ge (len $videos) 15 }}
+  {{ warnf "videos: playlist %q (%s) returned %d entries, which is the feed's limit. Any videos past the 15th are not on the page - they are only behind the 'on YouTube' link." $name $pid (len $videos) }}
+{{ end }}
+
+<section class="playlist" data-playlist="{{ $pid }}">
+  <div class="playlist__head">
+    {{ with $logo }}
+      <img class="playlist__logo" src="{{ printf "/images/%s" . | relURL }}" alt="" width="500" height="265" loading="lazy">
+    {{ end }}
+    <h4 class="playlist__title">{{ $name }}</h4>
+  </div>
+
+  {{ if $videos }}
+    {{/* The chosen video plays here, above the strip, so the strip stays
+         available for picking another one. */}}
+    <div class="playlist__stage" hidden></div>
+
+    <div class="playlist__scroller">
+      <button type="button" class="playlist__nav playlist__nav--prev" hidden>
+        <span class="screen-reader-text">Show earlier {{ $name }} videos</span>
+        <span aria-hidden="true" class="playlist__arrow"></span>
+      </button>
+
+      <ul class="playlist__strip">
+        {{ range $videos }}
+        <li class="playlist__item">
+          {{/* A real link to YouTube, so it works with no JavaScript, can be
+               opened in a new tab, and reads as what it is. main.js
+               intercepts the click and plays it in the stage instead. */}}
+          <a class="video-card"
+             href="https://www.youtube.com/watch?v={{ .videoId }}&amp;list={{ $pid }}"
+             data-video="{{ .videoId }}"
+             data-playlist="{{ $pid }}">
+            <span class="video-card__media">
+              <img class="video-card__thumb"
+                   src="https://i.ytimg.com/vi/{{ .videoId }}/hqdefault.jpg"
+                   alt="" loading="lazy" width="480" height="360">
+              <span class="video-card__play" aria-hidden="true"></span>
+            </span>
+            <span class="video-card__title">{{ .title }}</span>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+
+      <button type="button" class="playlist__nav playlist__nav--next" hidden>
+        <span class="screen-reader-text">Show more {{ $name }} videos</span>
+        <span aria-hidden="true" class="playlist__arrow"></span>
+      </button>
+    </div>
+
+    <div class="playlist__foot">
+      {{/* Sideways scrolling is the part of this page most likely to defeat
+           someone. This turns the strip into a plain grid with everything
+           visible, so nobody has to scroll sideways to reach a video. */}}
+      <button type="button" class="playlist__expand" hidden>
+        Show all {{ len $videos }} video{{ if ne (len $videos) 1 }}s{{ end }}
+      </button>
+      <a class="playlist__external" href="https://www.youtube.com/playlist?list={{ $pid }}" target="_blank" rel="noopener noreferrer">
+        Open this playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
+      </a>
+    </div>
+
+  {{ else }}
+    {{/* Feed unavailable. Fall back to embedding the playlist whole. */}}
+    <button type="button"
+            class="video-facade{{ if not (or $logo $posterVideo) }} video-facade--plain{{ end }}"
+            data-playlist="{{ $pid }}"
+            data-title="{{ $name }}">
+      <span class="video-facade__media">
+        {{ if $logo }}
+          <img class="video-facade__poster" src="{{ printf "/images/%s" $logo | relURL }}" alt="" loading="lazy" width="500" height="265">
+        {{ else if $posterVideo }}
+          <img class="video-facade__poster video-facade__poster--thumb" src="https://i.ytimg.com/vi/{{ $posterVideo }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        {{ end }}
+        <span class="video-facade__play" aria-hidden="true"></span>
+      </span>
+      <span class="video-facade__label">Watch {{ $name }} videos</span>
+    </button>
+
+    <noscript>
+      <a class="btn btn-primary" href="https://www.youtube.com/playlist?list={{ $pid }}" target="_blank" rel="noopener noreferrer">
+        Watch the {{ $name }} playlist on YouTube<span class="screen-reader-text"> (opens in a new tab)</span>
+      </a>
+    </noscript>
+  {{ end }}
+</section>
