@@ -13,6 +13,23 @@
              The nested `with` also means a post whose image is missing or
              mis-filed renders without one instead of failing the build. */}}
         {{ with .Params.image }}
+          {{/* A post can name an image that is not in its own folder - most
+               likely because the CMS wrote the upload somewhere else, which
+               is what `media_folder: ""` and `path: "{{slug}}/index"` in
+               static/admin/config.yml exist to prevent.
+
+               That case used to take the whole build down. It is guarded now,
+               so the post simply renders with no image - which is quieter but
+               worse in its own way: the author sees the picture in the editor,
+               publishes, and nothing anywhere says the image is missing.
+
+               Warning here puts it in the Netlify deploy log the first time it
+               happens. This is the single place to do it: every post renders
+               its own single page exactly once, so each broken post is
+               reported once rather than once per card, list and feed. */}}
+          {{ if not ($.Resources.GetMatch .) }}
+            {{ warnf "blog: post %q names image %q but no such file exists in its page bundle (%s). The post will publish with no image. If this came from the CMS, its media settings are writing uploads to the wrong place." $.Title . $.File.Dir }}
+          {{ end }}
           {{ with $.Resources.GetMatch . }}
 
             {{/* .featured-image sits in .lane-wide (max-width 40em) at a fixed
