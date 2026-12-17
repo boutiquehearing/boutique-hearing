@@ -75,22 +75,29 @@
     </div>
   </div>
 </section>
+{{/* The guard wraps the whole section, not just the heading. It used to
+     cover the <h3> alone, so clearing `video:` in front matter left a
+     headingless video stranded on the page rather than removing it. */}}
+{{ with .Params.video }}
+{{ if .id }}
 <section class="fade-up white-noise">
   <div class="container padding-top-10 padding-bottom-10">
-    {{ with .Params.video }}
-    <h3 class="g2 text-center">{{ .heading }}</h3>
-    {{ end }}
+    {{ with .heading }}<h3 class="g2 text-center">{{ . }}</h3>{{ end }}
     <div class="aspect-ratio">
       <iframe
         width="560"
         height="315"
-        src="https://www.youtube.com/embed/ANEBzvuVXHg"
-        title="YouTube video player"
+        src="https://www.youtube.com/embed/{{ .id }}?rel=0"
+        title="{{ .title | default "Boutique Hearing video" }}"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
         frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen
       ></iframe>
     </div>
   </div>
 </section>
+{{ end }}
+{{ end }}
 {{ partial "cta" . }} {{ end }}
