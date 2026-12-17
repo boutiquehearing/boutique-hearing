@@ -38,4 +38,8 @@ blog:
 
 video:
   heading: Learn More About Our Services
+  # The part after "v=" in a normal YouTube watch address. Clearing this
+  # removes the whole video section from the home page.
+  id: ANEBzvuVXHg
+  title: Boutique Hearing 2021
 ---
