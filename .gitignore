@@ -12,3 +12,16 @@
 # OS / editor noise
 .DS_Store
 *.swp
+
+# Working material that must never reach the repository.
+#
+# These were only ever in .git/info/exclude, which is local to one clone and
+# travels with nobody. A fresh clone - by me on another machine, or by whoever
+# maintains this next - would see them as untracked and could commit them
+# without noticing. That matters more now the repository is public.
+#
+# source_content/ holds the client's raw video files and her unedited Word
+# drafts. Neither belongs in version control at any visibility.
+source_content/
+BOUTIQUE_HEARING_SCOPE.md
+BOUTIQUE_HEARING_REMINDERS.md
