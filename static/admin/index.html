@@ -6,23 +6,21 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Content Manager | Boutique Hearing</title>
 
-  <!--
-    Netlify Identity widget. Required for the Git Gateway backend and for the
-    invite / accept / password-reset flow, which is what lets Barbara sign in
-    with an email address instead of needing a GitHub account.
-  -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
   <!--
     Sveltia CMS. Replaces netlify-cms@^2, which was renamed to Decap in 2022
     and is no longer maintained. Sveltia reads the same config.yml format.
 
-    The version is pinned deliberately. Sveltia is pre-1.0 and ships very
-    frequently, so an unpinned CDN URL would silently change the editor that a
-    non-technical user depends on. Review the pin periodically.
+    The version is pinned deliberately: an unpinned CDN URL would silently
+    change the editor a non-technical user depends on, with no warning and no
+    way back. Sveltia ships very often - 830 published versions at the time of
+    writing - so this needs reviewing periodically rather than never.
+
+    No type="module" attribute: the bundle is not an ES module, and Sveltia
+    logs a warning about unexpected behaviour if it is marked as one.
   -->
-  <script src="https://unpkg.com/@sveltia/cms@0.265.0/dist/sveltia-cms.js" type="module"></script>
+  <script src="https://unpkg.com/@sveltia/cms@5.15.0/dist/sveltia-cms.js"></script>
 
   <noscript>
     <p style="font-family: system-ui, sans-serif; font-size: 18px; padding: 2rem;">
