@@ -1,50 +1,81 @@
 ---
-title: Seeing Your Hearing Loss is Believing
+title: "What If I Could Hold a Mirror Up to Your Ear?"
 date: 2018-04-26T03:36:07.628Z
 draft: false
-description:
+description: "You might be surprised by what you’re missing."
 image: eye-chart.jpg
-image_alt: Letters on eye chart with glasses sitting on top
+image_alt: "Letters on eye chart with glasses sitting on top"
 ---
+At my recent dental appointment, my dentist discovered a cavity hiding beneath an old filling. After removing the filling, he handed me a mirror so I could see the cavity for myself.
 
-<!--StartFragment-->
+I thought it was fascinating. My dentist believes in showing his patients what’s happening rather than simply telling them.
 
-I recently went in for my semi-annual dental appointment and found that a cavity was growing under a current filling. Turns out, I clench my teeth when I sleep so my tooth wore a hole into the filling which resulted in this new cavity. My dentist is this charismatic guy who believes in being transparent so after removing the old filling he gave me a mirror, so I could see the cavity for myself. I thought this was fascinating and it made me wish I could do the same for my clients.
+**As I lay there with half my mouth numb, I had a thought: Wouldn’t it be great if I could hold a mirror up to someone’s ear and show them their hearing loss?**
 
-Wouldn’t it be great if I could hold a mirror up to someone’s ear and say “See there’s your hearing loss”? How much easier would it be for everyone if that were possible. Of course, that is not possible but as I lay there with my mouth half numb I came up with another way of showing you what hearing loss would look like.
+Unfortunately, hearing loss doesn’t work that way. You can’t look inside an ear and see which sounds someone is missing.
 
-All the sounds we make in the English language occur between the frequencies of 250Hz and 8000Hz. And the volume when speaking at normal conversational level varies from 15dB to 50dB depending on the sound that is made. Typically, when someone begins to lose their hearing it occurs first in the high frequencies. So, someone with beginning stages of hearing loss or the equivalent of a very mild high frequency hearing loss between 4kHz and 8kHz would miss only a few voiceless consonants such as f, s, and th.
+But what if I could help you hear what hearing loss might sound like?
 
-To help me show you what this hearing loss would look or sound like imagine your family is watching TV and Rocky Balboa is talking to his son. The family member with a very mild high frequency hearing loss would hear this:
+Let’s try an experiment.
 
-<p>“Let me tell you _ome_ing you already know. __e world ain’t all _unshine and rainbow_. It’_ a very mean and na_ty pla_e and I don’t care how tou__ you are it will beat you to your knee_ and keep you __ere permanently i_ you let it. </p>
+## First, imagine a few sounds disappearing
 
-<p>Not too bad right. I’m sure most of you could fill in the sounds missing just based on context. If not, the translation is: “Let me tell you something you already know. The world ain’t all sunshine and rainbows. It’s a very mean and nasty place and I don’t care how tough you are it will beat you to your knees and keep you there permanently if you let it.”</p>
+You’re watching a movie with your family. Everyone can hear the television, but you have a mild hearing loss affecting some of the higher-pitched speech sounds.
 
-Now imagine that this hearing loss progresses a little more starting just one frequency sooner at 2kHz. This slight change now affects the sounds above (f, s, and th) as well as t, and k. Here’s how that would sound:
+Now imagine hearing this:
 
-<p>You, me, or nobody i_ gonna hi_ a_ hard a_ li_e. Bu_ i_ ain’_ abou_ how hard ya hi_. I_’_ abou_ how hard you _an ge_ hi_ and _eep moving _orward.</p>
+## “The world ain’t all unshine and rainbow.”
 
-Surprising how losing hearing in one more frequency or struggling with just 2 more sounds can make such a big difference. Even though this person is hearing some words without difficulty other words are almost completely lost. This is the person who would start to turn up the television or if it was a face to face conversation they might accuse the speaker of mumbling. Of course, Rocky was not mumbling as those family members with normal hearing would have heard this: “You, me, or nobody is gonna hit as hard as life. But it ain’t about how hard ya hit. It’s about how hard you can get hit and keep moving forward. How much you can take and keep moving forward.”
+You probably figured out the missing sounds without much trouble. Your brain is remarkably good at filling in gaps using context.
 
-So, what if we add in one more frequency and make the loss 1-8kHz, which is a very common loss I see on first time hearing aid users. Adding in 1kHz means that the hearing loss is now also affecting the mid-frequencies. Which if it is mild means we also loose p, h, and g. What does that sound like?
+That’s part of what makes hearing loss so tricky. You may hear enough of a sentence to understand the general idea while missing some of the actual sounds.
 
-<p>_ow much you _an _a_e and _ee_ moving _orward. __a_’_ _ow _innin_ i_ done! Now i_ you know __a_ you’re _or__ __en go ou_ and ge_ __a_ you’re _or__.</p>
+And because you can still follow the conversation, you might not realize how much information you’re missing.
 
-Need the translation this time? Here it is: “How much you can take and keep moving forward. That’s how winning is done! Now if you know what you’re worth then go out and get what you’re worth.”
+## Now let’s make it a little harder
 
-As you can see the mid frequencies have a huge affect on how we hear.  If that loss progresses just 10dB more putting it at a moderate loss you would also drop the ch and sh sounds which results in something along these lines:
+Imagine that a few more speech sounds become difficult to hear. A sentence that was once clear might sound more like this:
 
-<p>Bu_ ya _o__a be _illin_ _o _a_e __e _i__, and no_ _oin_in_ _in_er_ _ayin_ you ain’_ __ere you _anna be be_au_e o_ _im, or _er, or anybody! _oward_ do __a_ and __a_ ain’_ you! You’re be__er __an __a_!</p>
+**“I_ ain’_ abou_ how hard you hi_. I_’_ abou_ how hard you an ge hi_ and _eep moving _orward.”**
 
-Unless you have this movie memorized I’m sure you will need the translation: “But ya gotta be willing to take the hits, and not pointing fingers saying you ain’t where you wanna be because of him, or her, or anybody! Cowards do that and that ain’t you! You’re better than that!”
+Can you still figure it out?
 
-Now remember all the above excerpts assumed the listener had normal low frequency hearing. The loss was only affecting the mid to high frequencies. A loss that starts in the low frequencies as mild gradually sloping to moderate in the highs would mean that sounds like v, z, w and possibly j would also be affected. Which makes hearing even more difficulty or similar to this:
+Probably. Especially if you recognize the famous Rocky Balboa speech.
 
-<p>I’m al_ay_ _onna lo_e _ou no ma__er __a_. No ma__er __a_ _a__en_. _ou’re my _on and _ou’re my blood. _ou’re the be__ __in_ in my li_e. Bu_ un_il _ou __ar_ belie_in_ in _our_el_, ya ain’_ _onna _a_e a li_e.“</p>
+But notice how much more work your brain has to do. You’re no longer simply listening. You’re piecing together the message from whatever clues remain.
 
-Certainly, doesn’t sound like something I would want to sit around listening to. At least not without a hearing aid or closed captioning. Which if this person had a hearing aid they would have heard this: “I’m always gonna love you no matter what. No matter what happens. You’re my son and you’re my blood. You’re the best thing in my life. But until you start believing in yourself, ya ain’t gonna have a life.”
+Now imagine doing that all day—at dinner, in meetings, on the phone, or while watching television. Add background noise, an unfamiliar speaker, or several people talking at once, and the job gets even harder.
 
-I could keep going and progressing the hearing loss, but I think you’ve got the idea. I use this type of “mirror” with all my client’s by superimposing their audiogram results on a speech banana; which is a graph showing all the sounds in the English language at a normal conversational level. This might not be as straight forward as a physical mirror, but it is a great way to visualize the effects of your hearing loss. Curious to see what sounds you or your significant other might be missing? Call me. Mention this blog and receive $100 off your initial consult.
+This is one reason people with hearing loss may say, “Everyone mumbles!” The speaker may sound perfectly clear to everyone else. The listener simply isn’t receiving all the same speech information.
 
-<!--EndFragment-->
+## It’s not just about volume
+
+We often think hearing loss means sounds become quieter. But hearing is about more than volume.
+
+Speech contains many different sounds, and some are softer or higher-pitched than others. Depending on the pattern of your hearing loss, you might hear the vowel sounds in a word but miss the consonants that help distinguish one word from another.
+
+You may hear that someone said something without clearly understanding what they said.
+
+And that can lead to misunderstandings, repeated questions, frustration, and the temptation to turn up the television.
+
+## Here’s where my “mirror” comes in
+
+Every hearing loss is different. Some people struggle mostly with high-pitched sounds. Others have hearing loss across a wider range of frequencies.
+
+**When I evaluate a client’s hearing, I can use their audiogram alongside a visual tool called the speech banana. This graph shows where many speech sounds fall in terms of pitch and loudness.**
+
+By looking at the pattern of someone’s hearing loss, we can better understand which speech sounds may be harder for them to hear.
+
+It isn’t quite the same as looking into a mirror, and it can’t predict every word someone will miss. But it helps make an invisible problem easier to understand.
+
+Most importantly, it helps us start a conversation about what that hearing loss means in everyday life—and how the right hearing care may help.
+
+## Curious about the sounds you might be missing?
+
+If you or someone you love often asks people to repeat themselves, struggles to follow conversations in restaurants, or turns up the television while everyone else says it’s too loud, it may be time for a hearing evaluation.
+
+At Boutique Hearing, I help clients understand their hearing loss and explore solutions tailored to their individual needs.
+
+**Call me to schedule an initial consultation.**
+
+Sometimes, understanding what you’re missing is the first step toward hearing more clearly.

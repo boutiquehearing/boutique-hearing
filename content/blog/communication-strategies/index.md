@@ -1,36 +1,51 @@
 ---
-title: Communication Strategies
+title: "I Can Hear You, But I Can’t Understand You!"
 date: 2016-12-21T05:27:02.285Z
 draft: false
-description:
+description: "Fall is my favorite time of year for a run or a walk with a friend. The colorful leaves and crisp air are hard to beat—especially with a cup of espresso!"
 image: the-l-train.jpg
-image_alt: The chicago l train coming into the station
+image_alt: "The chicago l train coming into the station"
 ---
+Fall is my favorite time of year for a run or a walk with a friend. The colorful leaves and crisp air are hard to beat—especially with a cup of espresso!
 
-<!--StartFragment-->
+Recently, after a yoga class, I was walking with a friend near our favorite coffee shop when the “EL” train kept interrupting our conversation. I could hear my friend talking, but when the train passed, I couldn’t understand the words.
 
-Even though fall marks the end of the summer, it is one of the most vibrant times of the year. It is my favorite weather to go for a run in, or meet a friend for a walk. The brightly colored leaves and crisp air are guaranteed to wake up your senses more than a shot of espresso. Although if you add a cup of espresso with the walk it just doesn’t get any better! I was taking one of these soothing walks with my friend the other day following a yoga class. Our favorite coffee shop sadly is near the “L” train, so our conversation kept getting interrupted by the train and I found myself struggling to hear. It’s times like these I can sympathize with my hearing-impaired clients. The increased amount of effort needed to hear in noisy environments takes the enjoyment out of the conversation. It’s not that I can’t hear but I just cannot understand the words when the train flies by. This problem is the number one complaint of my clients. No, not the train flying by, but the loss of clarity in speech. Rarely does someone tell me they can’t hear, but rather most of my clients’ say they can hear…they just can’t understand.
+**It reminded me of one of the most common complaints I hear from my clients: “I can hear you, but I can’t understand you!”**
 
-Why is that? It comes down to simple anatomy. Typically, hearing loss starts in the high frequencies and slowly progresses to the mid and low frequencies. High frequency speech sounds are the voiceless consonants. These are the airy sounds in speech like an s, p, or th.  These sounds tend to be at the beginning and end of a word. Whereas vowels and voiced consonants occur in the low and mid frequencies and give us the sense of volume in speech.
+## Why can you hear but not understand?
 
-Someone with a sloping high frequency hearing loss will hear volume (low frequencies) but lose the clarity (high frequency voiceless consonants) in speech. This gradual sloping loss also occurs slowly so those with hearing loss often do not realize it is happening. They will initially feel their difficulties are due to the environment or people mumbling until others point it out.
+Hearing loss often affects high-frequency speech sounds first. Sounds like s, f, sh, and th help us distinguish words, but they can be difficult to hear when those frequencies are affected.
 
-Hearing aids help to correct the loss and give the speech signal clarity. Yet, sometimes that is not enough which is where communication strategies can be helpful.  Successful communication only works if all those involved in a conversation are using good communication strategies. And we tend to put forth our worst manners with those we love the most. Think about it. If your speaking with your spouse you tend to multi-task. We try to carry on conversations from separate rooms or while were running water washing dishes with the television on in the background. Whereas with a friend or co-worker we take the time to pause what we’re doing and have a conversation. It’s not that we like our co-workers more but rather that we are most comfortable with our spouse and therefore tend to be more casual in our daily communication.
+Lower-frequency sounds, including many vowels, provide much of the loudness of speech. So someone with hearing loss may hear that you’re talking but miss the sounds that make your words clear.
 
-The following is a list of communication strategies meant to help ease communication. I’m sure none of these will be shocking but sometimes we just need to be gently reminded about good manners; take your elbows off the table, chew with your mouth closed, and look at me when you are talking.
+Add background noise, and following a conversation becomes even harder. Hearing aids can help, but good communication strategies make a difference, too.
 
-- **Face the person you are speaking with.**  Positioning yourself in good lighting and on the same level as the person you’re talking to accomplishes two things. It directs your voice right to the listener and it allows the listener to use visual cues. Most people cannot lip read entire sentences but can pick up some cues from what is seen on the mouth. The eyes help fill in what the ears are missing.
-- **Stay in the same room when talking.** Obviously if you’re not in the same room you’ve already forgotten the first strategy. Being in separate rooms means your most likely shouting to communicate. This not only distorts the speech signal but also limits the sounds that make it to the listener. Some sounds in speech, think those airy sounds like /s/, /f/, /sh/, /th/, do not travel far. Imagine these sounds as a feather, no matter how hard you throw the feather it does not travel far. Whereas your vowels sounds would be like a baseball and can be thrown quite a distance. This results in speech sounding muffled. Even a hearing aid cannot help in this situation as it can only amplify the sounds that reach it.
-- **Speak clearly, slowly, distinctly, but naturally, without shouting or exaggerating mouth movements.** Shouting not only distorts the speech but it changes how you form the word on your lips therefore making speech reading more difficulty. Just slowing down helps the listener separate out the words. If your listening to someone speaking quickly and you miss a word it is hard to pick up the next one as you are not hearing the end of one and start of another. Therefore, the words get jumbled together. If you speak slowly the person listening to you might still miss a word but they can pick up again right away at the next word.
-- **Start your conversation by using the listener’s name.** Saying someone’s name gets their attention. Otherwise you may be half way through a sentence before the listener realizes your talking to them.
-- **When you need to repeat try to use a different word.** If the listener is having trouble it could be the word used is unfamiliar therefore difficult to speech read, or the sounds in the word are not being heard due to a hearing loss. So changing the word might make it easier for the listener to hear.
-- **Location, Location, Location:** If the listener has a better ear sit on that side. If you are in a restaurant pick a down time to go so there is less noise or if that is not possible, pick the quietest spot. Sitting with your back to the noise and putting the person you want to hear up against the wall is helpful. It also means you are on the perimeter of the noise rather than in the center of it. If a high back booth is available, take it! The back of the booth will help to soften the noise.
-- **Reduce background noise:** If you are in a restaurant you do this by picking the quietest spot (see above). If you are at home, you have more control. Mute the television and talk on commercials or better yet turn off the television and radio when talking. Don’t try to carry on a conversation while washing dishes or vacuuming. By limiting the noise in your environment speech can come through more clearly.
-- **Help your significant other out and let them know when the topic changes.**  Sudden changes in a topic occur a lot in social situations. Just knowing the topic helps as you will know what might be said. Switching from talking about food to politics has a completely different set of vocabulary. If you think the conversation is about restaurants you might think the speaker said ”did you hear about their Chai tea?” when actually she said “did you hear about their rioting?”
-- **Get it in writing:** If you know you have speech discrimination problems get all important numbers in writing. Whether it is a phone number, price, or other important figure ask for it in writing. After all one wrong number in a phone number makes it invalid.
-- **Pay attention:** If the listener looks confused, pause and ask why. If you are the listener focus your attention on the speaker and put away other distractions like your phone.
-- **Take turns speaking!** Avoid interrupting when someone is speaking. Or basically just remember to use good manners.
+## 8 Simple Ways to Make Conversation Easier
 
-Practicing good communication strategies is not hard. Just making minor changes can immensely improve the flow of your conversations.
+Communication is a two-way street. A few small changes can make conversations less frustrating for everyone.
 
-<!--EndFragment-->
+**1. Get their attention first. Say their name before speaking. It’s much easier to follow a conversation when you know it has started!**
+
+**2. Face each other. Good lighting helps the listener see facial expressions and visual cues. Avoid talking while looking away, covering your mouth, or walking into another room.**
+
+**3. Speak clearly, not loudly. Shouting can distort speech and make understanding harder. Speak naturally, at a comfortable pace, and pause between thoughts.**
+
+**4. Turn down the competition. Mute the television, pause the dishwasher, or move away from noisy appliances. Your voice shouldn’t have to compete with everything else in the room.**
+
+**5. Choose your seat wisely. At a restaurant, ask for a quieter table away from the kitchen, bar, or speakers. Sitting with your back toward the main noise can help, and a booth may reduce some surrounding distractions.**
+
+**6. Rephrase instead of repeating. If someone doesn’t understand, try different words. Repeating the same sentence may not help if the listener is missing the same speech sounds.**
+
+**7. Keep everyone in the conversation. Let the listener know when the topic changes and try to have one person speak at a time in groups. It’s much harder to follow when everyone talks over one another.**
+
+**8. Write down important details. Phone numbers, appointments, addresses, and instructions are worth texting or writing down. Captions can also help when watching television or making video calls.**
+
+## Remember, It Takes Two!
+
+If you have hearing loss, speak up about what helps you. Ask people to face you, choose a quieter place, or repeat something in a different way. And if you're talking with someone who has hearing loss, ask what makes communication easier for them.
+
+Listening can take considerable effort, especially in noisy environments. Taking breaks during long conversations can help reduce listening fatigue.
+
+At Boutique Hearing, I help clients find ways to hear more comfortably in the situations that matter most to them. Hearing aids can be an important part of the solution, but the way we communicate matters, too.
+
+**A little patience, a few small changes, and better communication habits can help everyone feel heard.**
