@@ -1,4 +1,15 @@
 # redirects for Netlify - https://www.netlify.com/docs/redirects/
+
+# Posts retired in December 2026, when the blog was cut to the twelve the
+# client wants to carry forward. Each had been live since 2016-2018, so the
+# URLs are sent to the blog index rather than left to 404 - an old inbound
+# link or a search result still lands somewhere useful.
+/blog/myths-and-facts-about-hearing-instruments/ /blog/ 301
+/blog/party-your-way-to-better-hearing/ /blog/ 301
+/blog/these-are-not-your-grandfathers-hearing-aids/ /blog/ 301
+/blog/random-fun-hearing-facts-because-sometimes-you-just-need-to-laugh/ /blog/ 301
+/blog/an-audiology-practice-in-the-making/ /blog/ 301
+/blog/whats-in-your-toolbox/ /blog/ 301
 {{- range $p := .Site.Pages -}}
 {{- range .Aliases }}
 {{ . }} {{ $p.RelPermalink -}}
