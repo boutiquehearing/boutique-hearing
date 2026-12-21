@@ -1,15 +1,32 @@
 # Sveltia CMS / Decap-compatible configuration.
 #
-# Auth is Netlify Identity via Git Gateway, so Barbara signs in with an email
-# address and password and never needs a GitHub account.
+# Auth is GitHub. Barbara signs in at /admin/ with "Login with GitHub" and
+# edits from there; she never visits github.com, sees a commit, or touches a
+# branch. Behind the scenes Sveltia commits straight to `main` through the
+# GitHub API using her own token.
 #
-# NOTE: `repo` below must match wherever this repository actually lives. If
-# ownership is transferred to the client, update it or her CMS stops working.
+# This replaced git-gateway, which could not have worked for two separate
+# reasons: Sveltia does not support that backend at all, and Netlify has
+# deprecated it (new configurations are not recommended and bugs are no
+# longer fixed). Netlify Identity survived its own deprecation reversal in
+# Feb 2026, but Identity without Git Gateway cannot commit anything.
+#
+# The OAuth exchange itself cannot happen in the browser, because GitHub
+# requires a client secret. With no `base_url` set, Sveltia defaults to using
+# Netlify as the OAuth client - which needs a GitHub OAuth App registered and
+# its client ID and secret pasted into the Netlify project under
+# Security > OAuth. If that ever stops working, the fallback is Sveltia's own
+# Cloudflare Worker authenticator, which is a `base_url` line here and no
+# other change.
+#
+# NOTE: `repo` must match wherever this repository actually lives. It is now
+# the client's own account. If it ever moves again, update it or her CMS
+# stops working with no useful error.
 
 backend:
-  name: git-gateway
+  name: github
   branch: main
-  repo: akwelfolie/boutique-hearing
+  repo: boutiquehearing/boutique-hearing
 
 # Site-wide fallbacks. The Post collection overrides both, because posts are
 # Hugo page bundles and their images must live beside index.md. These values
