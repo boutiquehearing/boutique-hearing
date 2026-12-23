@@ -1,40 +1,61 @@
 ---
-title: Important Considerations When Purchasing Hearing Aids
+title: "Hearing Aids: DIY or Professional Help?"
 date: 2016-11-03T04:33:03.728Z
 draft: false
-description:
+description: "My husband works in financial services in Chicago. One day, he told me about a conversation with his colleagues about how people choose to manage their money: do it…"
 image: 5-considerations.jpg
-image_alt: a variety of hearing aids in different styles
+image_alt: "a variety of hearing aids in different styles"
 ---
+My husband works in financial services in Chicago. One day, he told me about a conversation with his colleagues about how people choose to manage their money: do it yourself online, use a discount service, or work with a financial advisor.
 
-<!--StartFragment-->
+It got me thinking. Choosing hearing aids presents a similar dilemma. You can buy them online, purchase over-the-counter (OTC) hearing aids, or work with a hearing care professional.
 
-The other day my husband, who works for a financial services firm in Chicago, was sharing with me a conversation he and his co-workers were having regarding investment options. His firm is always focused on how to differentiate what their financial advisors offer compared to other financial services available. The other services being the internet where you can DIY (do it yourself), with a discount provider, or with a credentialed financial advisor. As you can imagine you’ll get more sophisticated customized advice from a credentialed financial advisor then you will from the discount provider. When it comes to financial planning I cannot imagine how anyone would choose the DIY internet model unless they had a significant financial background. Yet, as I’m trying to wrap my head around that I realized it is the same thing that is occurring with hearing aid purchases.
+**The right choice depends on your hearing needs, budget, and how much support you want.**
 
-When it comes to purchasing hearing aids people can either go to the internet, to a hearing aid dispenser, or to an audiologist. Much like with the financial choices your outcome will depend on this crucial decision.
+## OTC Hearing Aids: The Pros and Cons
 
-## The DIY Hearing Solution
+OTC hearing aids are legitimate, FDA-regulated medical devices intended for adults 18 and older with perceived mild to moderate hearing loss. They are available online and in stores without a hearing test or professional fitting.
 
-The internet has an abundance of hearing aids for sale from discount sellers as well as individuals. Technically those sold on the internet are not actually classified as hearing aids but as sound amplifiers with limited volume, inadequate or no noise reducing abilities and few adjustments. The actual hearing aids for sale are being sold without proper programming so the consumer will still need to hire an audiologist for this. However, one of the biggest concerns regarding internet purchases is that you do not always know what you are getting. I have sadly witnessed a scenario where someone purchasing a hearing aid on the internet which later needed a repair. Once the aid was sent in the consumer learned that the aid they purchased had essentially been stolen. It was previous reported lost and replaced by the manufacturer. In this scenario the manufacturer rightfully confiscates the hearing aid and consumer is left to start over.
+## The advantages:
 
-## Dispenser vs. Audiologist
+- Generally more affordable than professionally fitted hearing aids (although many are $2000 which at this price level you could purchase from an audiologist and get professionally fit hearing aids).
+- Convenient to purchase without an appointment.
+- Some offer smartphone apps and self-fitting technology to customize sound.
 
-The main differences between a hearing aid dispenser and audiologist are education and the end goal. A hearing aid dispenser, while able to select and program a hearing aid to fit your ear has minimal training. In fact, some programs can be completed in as little as 12 weeks. Their main goal is to sell you a hearing aid.
+## The drawbacks:
 
-A Doctor of Audiology (Au.D.), such as myself, has 7-8 years of education in every aspect of the ear from development of the auditory system, to diseases of the ear, to the prevention and treatment of hearing loss. When you see an audiologist they are looking at each client as a whole person rather than an opportunity to sell a hearing aid.
+- You must determine for yourself whether they suit your hearing loss.
+- Without an evaluation, underlying ear problems or more significant hearing loss may go undetected.
+- You may have to troubleshoot fitting, sound quality, and adjustments on your own.
+- Ongoing professional support and follow-up aren't automatically included.
 
-## Variety is Key
+OTC hearing aids can be a reasonable starting point for some adults, but they aren't the right solution for everyone. [FDA guidance](https://www.fda.gov/medical-devices/hearing-aids/otc-hearing-aids-what-you-should-know)
 
-Whether you are considering seeing a hearing aid dispenser or audiologist make sure they work with a variety of hearing aids from various manufacturers. A business that is only working with one manufacturer is not considering what is best for their patients. I work with a variety of manufacturers because I know that not one of them has the best hearing aid for every type of hearing loss. Some have better products for severe losses, some do better when it comes to Bluetooth connectivity, while others are leading the way in rechargeability. From years of experience have also learned the manufacturer with the best hearing aids this year may fall behind or struggle with their products next year. The only way to provide the best is to stay informed and up to date with a variety of companies and products.
+## Hearing Aids Fitted by an Audiologist
 
-## Location, Location, Location
+An audiologist brings specialized education and clinical experience to the process. Rather than simply selecting a device, an audiologist evaluates your hearing, considers your lifestyle and communication needs, and helps determine which options are appropriate.
 
-When considering the audiologist you would like to work with also consider where their office is located. Is it easy and convienent for you to get to? You should plan on seeing your audiologist on average 3 to 4 times in the first few months when getting a hearing aid. After that you will see them about twice a year or as needed for repairs, cleaning, and adjustments.  What people do not realize is that once you adjust to wearing hearing aids you will not want to be without them. So, if your hearing aid were to stop working would it be easy for you to get to that office for a repair? Will you have to rely on others to get there? Do you have plans of moving in the near future that would impact getting to that office?
+Professional care can include:
 
-## The Complete Package
+- Personalized recommendations: Matching hearing aid technology to your hearing loss, daily activities, and budget.
+- Individualized fitting: Programming and adjusting the devices to your hearing needs, with verification when appropriate.
+- Ongoing support: Troubleshooting, cleaning, maintenance, and fine-tuning as your needs change.
+- A broader perspective: Identifying signs that warrant medical evaluation and helping you explore communication strategies and other assistive technology.
 
-There are a lot of decisions that need to be made when purchasing a hearing aid which can be overwhelming. When talking with my clients I will break it down into a series of small decisions and guide them in their decisions based on their hearing results, their hearing needs, and any concerns they have. For example, deciding on the style of hearing aid may seem simple but to make this decision I need to consider my client’s hearing loss, ear shape, as well as the mobility in their arms, shoulders, and hands. That decision made we move on to discuss technology, rechargeability, manual controls, Bluetooth compatibility, service packages and so on.
+The trade-off is cost. Professionally fitted hearing aids can be more expensive, and appointments take time. However, you are also paying for expertise, fitting, and support—not just the devices.
 
-Navigating the world of hearing loss and hearing aids can seem overwhelming which is why working with an audiologist is so valuable. Of all the considerations, the professional you select is the most important. Your hearing health is like your investments; you would not invest money with someone you did not feel was competent and knowledgeable nor should you trust your hearing health to just anyone.
+## The Complete Package Matters
 
-<!--EndFragment-->
+Not every hearing aid works for every person. One person may prioritize Bluetooth connectivity, another may need rechargeable batteries, and someone else may need controls that are easy to manage with limited dexterity.
+
+That's why I work with multiple manufacturers. No single brand makes the ideal device for every hearing loss and lifestyle.
+
+Convenience matters, too. Ask how often you'll need follow-up visits, what repairs and adjustments cost, and how easily you can access support when something goes wrong.
+
+## What's the Best Choice for You?
+
+At Boutique Hearing, my goal isn't simply to sell hearing aids. It's to help people understand their hearing, make informed decisions, and find a solution that works in their everyday lives.
+
+If OTC hearing aids meet your needs, they may be a good option. If your hearing loss is more complex or you want individualized fitting and ongoing care, working with an audiologist may be especially valuable.
+
+**Before investing in hearing aids, invest in understanding your hearing. A hearing evaluation can help you make a more informed decision about which solution is right for you.**

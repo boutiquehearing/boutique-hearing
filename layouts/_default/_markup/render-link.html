@@ -1,0 +1,24 @@
+{{/* Link render hook.
+
+     Body links in the rewritten posts point at citations - NIDCD, the FDA,
+     PubMed, The Lancet. Every other external link on this site already opens
+     in a new tab, and markdown links were the one place that did not.
+
+     That consistency matters more than usual here: this audience is older and
+     less confident online, and someone who follows a citation into PubMed and
+     cannot find their way back has simply left the site. Keeping the tab open
+     behind them is the difference.
+
+     The rel attributes are required with target="_blank": without noopener the
+     new page gets a handle on this one through window.opener. The hidden note
+     tells a screen reader what the visual cue cannot.
+
+     Internal links are left exactly as written. */}}
+{{- $external := or (strings.HasPrefix .Destination "http://") (strings.HasPrefix .Destination "https://") -}}
+{{- $mail := strings.HasPrefix .Destination "mailto:" -}}
+<a href="{{ .Destination | safeURL }}"
+   {{- with .Title }} title="{{ . }}"{{ end }}
+   {{- if and $external (not $mail) }} target="_blank" rel="noopener noreferrer"{{ end }}>
+   {{- .Text | safeHTML -}}
+   {{- if and $external (not $mail) }}<span class="screen-reader-text"> (opens in a new tab)</span>{{ end -}}
+</a>

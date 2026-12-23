@@ -23,4 +23,36 @@
       margin-bottom: 0;
     }
   }
+
+  // Tables arrived with the rewritten posts - the decibel comparison in
+  // "Turn It Down!" is the first one the site has ever had, so there was
+  // nothing styling them. Unstyled, the rows ran together and the longest
+  // label collided with the next column, which reads as loose text rather
+  // than a table.
+  table {
+    width: 100%;
+    margin: 0 0 20px 0;
+    border-collapse: collapse;
+    // Rows are read across, and this audience is the reason to make that
+    // easy rather than merely possible.
+    line-height: 1.5;
+  }
+
+  th,
+  td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid $lightGray;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: 700;
+    border-bottom-width: 2px;
+    border-bottom-color: $primaryColor;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
 }
