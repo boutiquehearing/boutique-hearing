@@ -1,0 +1,94 @@
+# Build check.
+#
+# Netlify's free plan cannot send an email when a deploy fails - that is a Pro
+# feature - and the GitHub notification types it does offer only paint a status
+# onto a commit nobody is watching. So the build runs here instead, where a
+# failure is a red run that GitHub will actually tell someone about.
+#
+# This matters for one failure in particular. If a post published from the CMS
+# breaks the build, Netlify keeps serving the last good version: the site looks
+# entirely normal, the author sees no error, and her new post simply never
+# appears. Nobody finds out until somebody notices the site has gone stale.
+#
+# The repository is public, so minutes are free and unlimited.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A rapid series of CMS publishes should not queue up a series of builds.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # netlify.toml is the single source of truth for both versions. Reading
+      # them here rather than repeating them means this check cannot quietly
+      # drift from what Netlify actually builds with - which would make a pass
+      # here meaningless.
+      - name: Read toolchain versions from netlify.toml
+        id: versions
+        run: |
+          set -euo pipefail
+          hugo_version=$(grep -oE 'HUGO_VERSION *= *"[^"]+"' netlify.toml | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
+          node_version=$(grep -oE 'NODE_VERSION *= *"[^"]+"' netlify.toml | grep -oE '[0-9]+')
+          test -n "$hugo_version" && test -n "$node_version"
+          echo "hugo=$hugo_version" >> "$GITHUB_OUTPUT"
+          echo "node=$node_version" >> "$GITHUB_OUTPUT"
+          echo "Hugo $hugo_version, Node $node_version"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.versions.outputs.node }}
+          cache: npm
+
+      - run: npm ci
+
+      # Hugo EXTENDED specifically: layouts/partials/head.html pipes main.scss
+      # through toCSS, which only the extended build provides. The plain build
+      # fails with a TOCSS error naming the missing feature.
+      - name: Install Hugo Extended ${{ steps.versions.outputs.hugo }}
+        env:
+          HUGO_VERSION: ${{ steps.versions.outputs.hugo }}
+        run: |
+          set -euo pipefail
+          curl -sSLf -o /tmp/hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          hugo version
+
+      - name: Build
+        run: |
+          set -o pipefail
+          hugo --gc 2>&1 | tee build.log
+
+      # Hugo warnings do not fail a build, and the ones this site emits are
+      # worth seeing: a post naming an image that is not in its page bundle
+      # publishes with no image at all and says so nowhere else. Surfaced as
+      # annotations rather than as a failure, because the other warning this
+      # site can emit - a YouTube playlist feed being unreachable - is a
+      # transient fault at a third party and must not block a deploy.
+      - name: Surface Hugo warnings
+        if: always()
+        run: |
+          if grep -q '^WARN' build.log 2>/dev/null; then
+            grep '^WARN' build.log | while IFS= read -r line; do
+              echo "::warning::${line#WARN }"
+            done
+          else
+            echo "No warnings."
+          fi

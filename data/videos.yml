@@ -1,6 +1,15 @@
 # ---------------------------------------------------------------------------
 # Video page sections.
 #
+# HEADS UP: this file is now editable through the CMS, at /admin/ under
+# "Video page". Saving it there rewrites the file and DROPS EVERY COMMENT
+# BELOW, including this one. Nothing breaks when that happens - the data
+# survives, only the explanation goes - but if you are reading this in a
+# fresh clone and wondering where the notes went, that is where.
+#
+# The parts worth keeping are repeated in static/admin/config.yml, which is
+# not CMS-managed, and as hints shown in the editor itself.
+#
 # This file controls the whole /videos/ page. Adding, removing, renaming or
 # reordering a section is an edit HERE - no code change needed.
 #
@@ -18,8 +27,8 @@
 #   Everything after "list=" is the playlist id.
 #
 # A section with an empty playlist_id is skipped entirely, so it is safe to
-# leave placeholders here until a playlist is ready. A group whose sections
-# are all empty disappears too, heading and all.
+# add one before its playlist exists. A group whose sections are all empty
+# disappears too, heading and all.
 #
 # The videos inside each playlist are read from YouTube too, so nothing here
 # lists them. Adding a video to a playlist on YouTube puts it on the page.
@@ -42,15 +51,9 @@ groups:
       - title: Phonak
         playlist_id: PLZrEPRWEOSUw
         poster: phonak-logo.jpg
-      - title: ReSound
-        playlist_id: ""
-        poster: resound-logo.jpg
       - title: Signia
         playlist_id: PLDL6uv423AnA
         poster: signia-logo.jpg
-      - title: Starkey
-        playlist_id: ""
-        poster: starkey-logo.jpg
       - title: Widex
         playlist_id: PLDSMusMzjURc
         poster: widex-logo.jpg
