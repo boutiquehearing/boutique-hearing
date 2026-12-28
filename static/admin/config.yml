@@ -105,12 +105,77 @@ collections:
         name: "body"
         widget: "markdown"
 
-# The Testimonial collection was deliberately removed for now.
-#
-# Testimonials on disk carry a nested `seo:` block that the old config did not
-# declare. These CMSs write back only declared fields, so the first edit would
-# have silently deleted each testimonial's SEO title and description. They are
-# also structurally different from posts: flat .md files, no page bundle, no
-# image, and no `draft` key despite the old config declaring one.
-#
-# To be modelled properly and round-trip tested before delivery.
+  # ---------------------------------------------------------------------
+  # Testimonials
+  #
+  # Structurally unlike posts, and every difference matters here:
+  #
+  #   - Flat .md files, NOT page bundles. So no `path:` option - adding one
+  #     would start writing testimonials into subfolders of their own.
+  #   - No image, so no media settings.
+  #   - No `draft` key on any of them. The original config declared one
+  #     anyway, which would have added a field that does not exist.
+  #   - A nested `seo:` block on every one, which the original config did
+  #     NOT declare. That is the dangerous part: these CMSs write back only
+  #     the fields they know about, so her first edit would have silently
+  #     deleted that testimonial's SEO title and description. It is declared
+  #     below for exactly that reason, not because she needs to edit it.
+  #
+  # `index_file` is deliberately NOT set. Leaving it unset keeps
+  # content/testimonials/_index.md out of this collection, which matters:
+  # that file holds the page's intro, SEO and CTA blocks, none of which are
+  # declared here, so letting it be opened as a testimonial would be the
+  # same silent-deletion problem one level up.
+  # ---------------------------------------------------------------------
+  - name: "testimonial"
+    label: "Testimonials"
+    label_singular: "Testimonial"
+    icon: "format_quote"
+    description: >-
+      What clients have said. These appear on the Testimonials page, newest
+      first.
+    folder: "content/testimonials"
+    create: true
+    delete: true
+    sortable_fields: ["date", "title"]
+    summary: "{{title}}"
+
+    fields:
+      - label: "Heading"
+        name: "title"
+        widget: "string"
+        hint: >-
+          Shown above the quote, and usually the most striking line from it.
+
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        # Stored as a plain date, matching every testimonial already on disk.
+        # `type: date` also hides the time picker, which has nothing to say
+        # about a testimonial.
+        type: "date"
+        format: "YYYY-MM-DD"
+        hint: "Newest testimonials appear first on the page."
+
+      - label: "Search engine listing"
+        name: "seo"
+        widget: "object"
+        collapsed: true
+        hint: >-
+          Only shown in Google results, not on the page. Safe to leave alone.
+        fields:
+          - label: "Title"
+            name: "title"
+            widget: "string"
+            required: false
+          - label: "Description"
+            name: "description"
+            widget: "text"
+            required: false
+
+      - label: "Testimonial"
+        name: "body"
+        widget: "markdown"
+        hint: >-
+          The quotation itself, with the client's name on its own line at the
+          end.
