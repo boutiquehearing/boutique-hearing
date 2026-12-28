@@ -27,8 +27,8 @@
 #   Everything after "list=" is the playlist id.
 #
 # A section with an empty playlist_id is skipped entirely, so it is safe to
-# leave placeholders here until a playlist is ready. A group whose sections
-# are all empty disappears too, heading and all.
+# add one before its playlist exists. A group whose sections are all empty
+# disappears too, heading and all.
 #
 # The videos inside each playlist are read from YouTube too, so nothing here
 # lists them. Adding a video to a playlist on YouTube puts it on the page.
@@ -51,15 +51,9 @@ groups:
       - title: Phonak
         playlist_id: PLZrEPRWEOSUw
         poster: phonak-logo.jpg
-      - title: ReSound
-        playlist_id: ""
-        poster: resound-logo.jpg
       - title: Signia
         playlist_id: PLDL6uv423AnA
         poster: signia-logo.jpg
-      - title: Starkey
-        playlist_id: ""
-        poster: starkey-logo.jpg
       - title: Widex
         playlist_id: PLDSMusMzjURc
         poster: widex-logo.jpg
