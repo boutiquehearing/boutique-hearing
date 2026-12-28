@@ -179,3 +179,94 @@ collections:
         hint: >-
           The quotation itself, with the client's name on its own line at the
           end.
+  # ---------------------------------------------------------------------
+  # Video page
+  #
+  # Edits data/videos.yml, which decides which playlists appear on /videos/
+  # and in what order. The videos INSIDE each playlist are not listed here -
+  # they are read from YouTube at build time, so adding a video to a playlist
+  # on YouTube puts it on the site without anyone touching this.
+  #
+  # What this is for is the thing YouTube cannot do: adding a whole new
+  # playlist to the page. ReSound and Starkey sit in the file with an empty
+  # Playlist ID waiting for one.
+  #
+  # WARNING: saving this through the CMS rewrites the file and DROPS ITS
+  # COMMENTS. The explanatory header in data/videos.yml will not survive the
+  # first save, which is why the important parts are repeated as hints here
+  # and in this comment - this file is not CMS-managed, so it keeps them.
+  # ---------------------------------------------------------------------
+  - name: "videos"
+    label: "Video page"
+    icon: "smart_display"
+    # `description` belongs on the collection, not on a file inside `files` -
+    # Sveltia reports it as unrecognised and ignores it there.
+    description: >-
+      The groups of playlists shown on the Videos page. New videos added to a
+      playlist on YouTube appear automatically - you only need this to add a
+      whole new playlist.
+    files:
+      - name: "sections"
+        label: "Playlists"
+        file: "data/videos.yml"
+        fields:
+          - label: "Groups"
+            name: "groups"
+            label_singular: "Group"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            fields:
+              - label: "Group heading"
+                name: "heading"
+                widget: "string"
+                hint: 'The heading above a set of playlists, e.g. "By Manufacturer".'
+
+              - label: "Intro"
+                name: "intro"
+                widget: "text"
+                required: false
+                hint: "One or two sentences under the heading. Optional."
+
+              - label: "Playlists"
+                name: "sections"
+                label_singular: "Playlist"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - label: "Name"
+                    name: "title"
+                    widget: "string"
+                    hint: >-
+                      Only used if YouTube cannot be reached. Normally the name
+                      comes from the playlist itself, so renaming it on YouTube
+                      renames it here.
+
+                  - label: "Playlist ID"
+                    name: "playlist_id"
+                    widget: "string"
+                    required: false
+                    hint: >-
+                      Everything after "list=" in the playlist's web address.
+                      Leave empty to hide this playlist until it is ready.
+
+                  - label: "Brand image"
+                    name: "poster"
+                    widget: "image"
+                    required: false
+                    # Stored as a bare filename, because the template builds
+                    # the path with printf "/images/%s". An empty public_folder
+                    # is what produces that: Sveltia returns the file name
+                    # alone when the public path is empty. A leading slash on
+                    # media_folder keeps the upload out of the entry folder and
+                    # in static/images with the other brand marks.
+                    media_folder: "/static/images"
+                    public_folder: ""
+                    hint: "Shown next to the playlist name. Optional."
+
+                  - label: "Poster video ID"
+                    name: "poster_video_id"
+                    widget: "string"
+                    required: false
+                    hint: >-
+                      Used instead of a brand image if there is no logo - the
+                      part after "v=" in a video's web address. Optional.

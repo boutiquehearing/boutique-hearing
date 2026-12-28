@@ -1,6 +1,15 @@
 # ---------------------------------------------------------------------------
 # Video page sections.
 #
+# HEADS UP: this file is now editable through the CMS, at /admin/ under
+# "Video page". Saving it there rewrites the file and DROPS EVERY COMMENT
+# BELOW, including this one. Nothing breaks when that happens - the data
+# survives, only the explanation goes - but if you are reading this in a
+# fresh clone and wondering where the notes went, that is where.
+#
+# The parts worth keeping are repeated in static/admin/config.yml, which is
+# not CMS-managed, and as hints shown in the editor itself.
+#
 # This file controls the whole /videos/ page. Adding, removing, renaming or
 # reordering a section is an edit HERE - no code change needed.
 #
