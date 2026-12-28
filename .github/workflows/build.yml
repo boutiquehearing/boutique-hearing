@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # netlify.toml is the single source of truth for both versions. Reading
       # them here rather than repeating them means this check cannot quietly
@@ -51,7 +51,7 @@ jobs:
           echo "node=$node_version" >> "$GITHUB_OUTPUT"
           echo "Hugo $hugo_version, Node $node_version"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ steps.versions.outputs.node }}
           cache: npm
